@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Kiểm tra và đóng gói Kho CBCC OS.
+
+    python3 tools/build.py            # kiểm tra mọi gói, đóng zip vào dist/, viết lại index.json
+    python3 tools/build.py --check    # chỉ kiểm tra, không ghi gì
+
+Mỗi thư mục `packs/<id>/` là một gói đúng định dạng gói của Javis OS (`javis-pack.yaml`, spec 1).
+Zip đóng tất định (thứ tự cố định, ngày giờ cố định) để cùng nội dung thì cùng sha256.
+Kiểm tra theo Hiến chương skill (HIEN-CHUONG.md): mục nào sai thì dừng, không phát hành.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import re
+import sys
+import zipfile
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+GOC = Path(__file__).resolve().parent.parent
+RAW = "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/"
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+MO_TA_TOI_DA = 150          # router skill của Javis cắt mô tả ở đúng 150 ký tự
+NGAY_ZIP = (2026, 1, 1, 0, 0, 0)
+LOAI_THU_MUC = {"skills": "skill", "agents": "agent", "workflows": "workflow"}
+
+
+def frontmatter(text: str) -> dict:
+    if not text.startswith("---"):
+        return {}
+    phan = text.split("---", 2)
+    if len(phan) < 3:
+        return {}
+    d = yaml.safe_load(phan[1]) or {}
+    return d if isinstance(d, dict) else {}
+
+
+def kiem_skill(thu_muc: Path, loi: list) -> None:
+    p = thu_muc / "SKILL.md"
+    ten = f"{thu_muc.parent.parent.name}/skills/{thu_muc.name}"
+    if not p.is_file():
+        loi.append(f"{ten}: thiếu SKILL.md")
+        return
+    text = p.read_text(encoding="utf-8")
+    fm = frontmatter(text)
+    if not SLUG_RE.match(thu_muc.name) or not thu_muc.name.startswith("dv-"):
+        loi.append(f"{ten}: slug phải là chữ thường không dấu, bắt đầu bằng 'dv-'")
+    if fm.get("slug") and fm["slug"] != thu_muc.name:
+        loi.append(f"{ten}: slug trong frontmatter ('{fm['slug']}') khác tên thư mục")
+    if not str(fm.get("name") or "").strip():
+        loi.append(f"{ten}: thiếu name")
+    mo_ta = str(fm.get("description") or "").strip()
+    if not mo_ta:
+        loi.append(f"{ten}: thiếu description")
+    elif len(mo_ta) > MO_TA_TOI_DA:
+        loi.append(f"{ten}: description {len(mo_ta)} ký tự, tối đa {MO_TA_TOI_DA}")
+    if not str(fm.get("group") or "").strip():
+        loi.append(f"{ten}: thiếu group")
+    for muc in ("## Khi nào dùng", "## Nguồn"):
+        if muc not in text:
+            loi.append(f"{ten}: thiếu mục '{muc}'")
+    if "## Nguồn" in text:
+        nguon = text.split("## Nguồn", 1)[1].split("\n## ", 1)[0]
+        for nhan in ("Bắt buộc", "Tham khảo", "Cấm"):
+            if nhan not in nguon:
+                loi.append(f"{ten}: mục Nguồn thiếu dòng '{nhan}'")
+
+
+def kiem_goi(goi: Path, loi: list) -> dict | None:
+    mf = goi / "javis-pack.yaml"
+    if not mf.is_file():
+        loi.append(f"{goi.name}: thiếu javis-pack.yaml")
+        return None
+    m = yaml.safe_load(mf.read_text(encoding="utf-8")) or {}
+    if m.get("format") != "javis-pack" or m.get("spec") != 1:
+        loi.append(f"{goi.name}: manifest phải có format: javis-pack, spec: 1")
+    if m.get("id") != goi.name or not ID_RE.match(goi.name):
+        loi.append(f"{goi.name}: id trong manifest phải trùng tên thư mục và hợp lệ")
+    if not re.match(r"^\d+\.\d+\.\d+$", str(m.get("version") or "")):
+        loi.append(f"{goi.name}: version phải dạng X.Y.Z")
+    cung_cap = m.get("provides") or {}
+    for thu_muc in LOAI_THU_MUC:
+        khai = set(cung_cap.get(thu_muc) or [])
+        goc = goi / thu_muc
+        thuc = set()
+        if goc.is_dir():
+            thuc = {p.name if thu_muc == "skills" else p.stem for p in goc.iterdir()
+                    if (p.is_dir() if thu_muc == "skills" else p.suffix == ".md")}
+        if khai != thuc:
+            loi.append(f"{goi.name}: provides.{thu_muc} {sorted(khai)} khác thực tế {sorted(thuc)}")
+    for s in sorted((goi / "skills").iterdir()) if (goi / "skills").is_dir() else []:
+        if s.is_dir():
+            kiem_skill(s, loi)
+    return m
+
+
+def dong_zip(goi: Path) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(goi.rglob("*")):
+            if p.is_file() and not p.name.startswith("."):
+                info = zipfile.ZipInfo(f"{goi.name}/{p.relative_to(goi).as_posix()}", NGAY_ZIP)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                z.writestr(info, p.read_bytes())
+    return buf.getvalue()
+
+
+def muc_chi_muc(m: dict, ten_zip: str, du_lieu: bytes) -> dict:
+    loai = [LOAI_THU_MUC[k] for k in LOAI_THU_MUC if (m.get("provides") or {}).get(k)]
+    return {
+        "id": m["id"],
+        "kind": loai[0] if len(loai) == 1 else "bundle",
+        "name": m.get("name"),
+        "description": m.get("description"),
+        "version": str(m["version"]),
+        "author": m.get("author") or {"name": "Admin CBCC OS"},
+        "category": "cong-vu",
+        "category_label": {"vi": "Công vụ", "en": "Public service"},
+        "tier": "data",
+        "verified": True,
+        "updated": date.today().isoformat(),
+        "homepage": m.get("homepage") or "https://github.com/pegasus3009/cbcc-store",
+        "download": {"url": RAW + "dist/" + ten_zip, "sha256": hashlib.sha256(du_lieu).hexdigest(),
+                     "size": len(du_lieu)},
+    }
+
+
+def main() -> int:
+    chi_kiem = "--check" in sys.argv
+    loi: list = []
+    goi_hop_le = []
+    for goi in sorted((GOC / "packs").iterdir()):
+        if goi.is_dir():
+            m = kiem_goi(goi, loi)
+            if m:
+                goi_hop_le.append((goi, m))
+    if loi:
+        print("KHÔNG ĐẠT:")
+        for d in loi:
+            print("  -", d)
+        return 1
+    print(f"Đạt: {len(goi_hop_le)} gói")
+    if chi_kiem:
+        return 0
+    (GOC / "dist").mkdir(exist_ok=True)
+    muc = []
+    for goi, m in goi_hop_le:
+        ten_zip = f"{m['id']}-{m['version']}.zip"
+        du_lieu = dong_zip(goi)
+        (GOC / "dist" / ten_zip).write_bytes(du_lieu)
+        muc.append(muc_chi_muc(m, ten_zip, du_lieu))
+        print(f"  {ten_zip}  {len(du_lieu)} byte")
+    chi_muc = {
+        "format": "javis-pack-index",
+        "format_version": 1,
+        "updated": date.today().isoformat(),
+        "store": {"name": "Kho CBCC OS", "url": "https://github.com/pegasus3009/cbcc-store"},
+        "packs": muc,
+    }
+    (GOC / "index.json").write_text(json.dumps(chi_muc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("Đã viết index.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

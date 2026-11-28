@@ -1,0 +1,41 @@
+{
+  "format": "javis-pack-index",
+  "format_version": 1,
+  "updated": "2026-11-28",
+  "store": {
+    "name": "Kho CBCC OS",
+    "url": "https://github.com/pegasus3009/cbcc-store"
+  },
+  "packs": [
+    {
+      "id": "cbcc.co-ban",
+      "kind": "skill",
+      "name": {
+        "vi": "CBCC OS cơ bản",
+        "en": "CBCC OS basics"
+      },
+      "description": {
+        "vi": "Bộ khởi đầu cho cán bộ, công chức cấp xã: khai báo hồ sơ công vụ, tiếp nhận văn bản đến thành phiếu nhiệm vụ.",
+        "en": "Starter set for commune-level officials: civil-service profile, incoming documents into task cards."
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "Admin CBCC OS"
+      },
+      "category": "cong-vu",
+      "category_label": {
+        "vi": "Công vụ",
+        "en": "Public service"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-11-28",
+      "homepage": "https://github.com/pegasus3009/cbcc-store",
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.1.0.zip",
+        "sha256": "0c26c803615f28ad2e08997b5f9539d97c778894fc6cdfd52bc69372fca0c374",
+        "size": 8291
+      }
+    }
+  ]
+}
