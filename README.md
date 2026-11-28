@@ -23,9 +23,5 @@ HIEN-CHUONG.md         luật bắt buộc cho mọi skill
 2. `python3 tools/build.py` (cần PyYAML). Lỗi Hiến chương thì sửa đến khi "Đạt".
 3. Commit cả `packs/`, `dist/`, `index.json`, đẩy lên `main`. Máy người dùng thấy bản mới ở lần làm mới danh mục kế tiếp.
 
-## Kho đang để riêng tư
-CBCC OS chưa có ô nhập token trên giao diện. Trong lúc kho còn riêng tư, mỗi máy phải thêm token GitHub chỉ đọc vào `settings.json` của CBCC OS (thư mục trạng thái), khóa `packs.tokens`, theo host:
-```json
-"packs": {"tokens": {"raw.githubusercontent.com": "<token chỉ đọc>"}}
-```
-Khuyến nghị: **chuyển kho này sang công khai**. Kho chỉ chứa mẫu, không có dữ liệu nội bộ, nên công khai là đúng tinh thần dùng chung và người dùng không phải cấu hình gì.
+## Kho công khai
+Kho để công khai từ 28/11/2026: CBCC OS tải danh mục và gói trực tiếp, người dùng không cần token hay cấu hình gì. Vì công khai, **không bao giờ** đưa vào đây văn bản nội bộ, dữ liệu cá nhân, khóa truy cập hay tài liệu mật.
