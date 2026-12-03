@@ -32,6 +32,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Cài PyYAML (build.py cần)
+        run: python3 -m pip install --quiet pyyaml
+
       - name: Kiểm bộ quét
         run: python3 tests/test_quet_javis_store.py
 
