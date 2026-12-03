@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # token không nằm trên đĩa trong lúc quét dữ liệu upstream
 
       - uses: actions/setup-python@v5
         with:
@@ -54,6 +56,8 @@ jobs:
         run: cat bao-cao/quet-javis-store.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Ghi thay đổi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$(git status --porcelain -- goc-javis dist index.json)" ]; then
             echo "Không có gói nào đổi."; exit 0
@@ -62,4 +66,4 @@ jobs:
           git config user.email "civi-store-bot@users.noreply.github.com"
           git add goc-javis dist index.json bao-cao
           git commit -qm "Quét Javis Store $(date -u +%F): cập nhật gói kết nối đã duyệt"
-          git push
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main

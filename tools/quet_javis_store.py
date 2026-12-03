@@ -90,15 +90,26 @@ def chep_goi(p: dict, nguon: Path, commit: str, luat: dict, hom_nay: str) -> dic
     rel = str(tai.get("url") or "")
     if rel.startswith(("http:", "https:", "/")) or ".." in rel or not rel.startswith("dist/"):
         raise ValueError(f"đường tải lạ: {rel!r}")
+    if not re.fullmatch(r"javis\.[a-z0-9][a-z0-9.-]{0,62}", p["id"]) or ".." in p["id"]:
+        raise ValueError(f"mã gói lạ: {p['id']!r}")
     zip_goc = nguon / rel
+    goc_nguon = nguon.resolve()
+    if zip_goc.is_symlink() or goc_nguon not in zip_goc.resolve().parents:
+        raise ValueError("tệp zip là symlink hoặc nằm ngoài Javis Store")
+    if not re.fullmatch(r"javis-[a-z0-9.-]+\.zip", zip_goc.name):
+        raise ValueError(f"tên tệp zip lạ: {zip_goc.name!r}")
     if not zip_goc.is_file():
         raise ValueError(f"thiếu tệp {rel} trong Javis Store")
     if sha(zip_goc) != str(tai.get("sha256") or "").lower():
         raise ValueError("sha256 của tệp zip không khớp index Javis Store")
+    src = nguon / "packs" / p["id"]
+    if src.is_dir():   # Symlink trong gói có thể trỏ ra ngoài (vd .git/config có token): từ chối cả gói.
+        for x in [src, *src.rglob("*")]:
+            if x.is_symlink() or goc_nguon not in x.resolve().parents:
+                raise ValueError(f"gói chứa symlink hoặc tệp ngoài Javis Store: {x.relative_to(nguon)}")
     ten_zip = zip_goc.name
     DIST.mkdir(exist_ok=True)
     shutil.copyfile(zip_goc, DIST / ten_zip)
-    src = nguon / "packs" / p["id"]
     dich = THU_MUC / "packs" / p["id"]
     if dich.exists():
         shutil.rmtree(dich)

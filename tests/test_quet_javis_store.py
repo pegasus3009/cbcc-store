@@ -119,6 +119,19 @@ bc = (tmp / "bao-cao/quet-javis-store.md").read_text(encoding="utf-8")
 check("sha256 sai: không chép, báo không đạt", "sha256" in bc and "không chép được" in bc)
 check("sha256 sai: giữ bản đang chạy", [m["version"] for m in ci["packs"]] == ["1.1.0"])
 
+# Gói đã duyệt chứa symlink trỏ ra ngoài: từ chối, không chép nội dung tệp đích
+bi_mat = Path(tempfile.mkdtemp()) / "config"
+bi_mat.write_text("token=BIMAT", encoding="utf-8")
+packs[0] = tao_goi(nguon, "javis.gmail", "1.3.0", "van-phong", {"connectors": ["gmail"]})
+(nguon / "packs/javis.gmail/assets/lo.png").symlink_to(bi_mat)
+ghi_index(nguon, packs)
+q.main()
+bc = (tmp / "bao-cao/quet-javis-store.md").read_text(encoding="utf-8")
+check("symlink trong gói: từ chối cả gói", "symlink" in bc)
+check("symlink: không có nội dung tệp ngoài trong repo",
+      not any("BIMAT" in f.read_text(errors="ignore") for f in tmp.rglob("*") if f.is_file() and not f.is_symlink()))
+(nguon / "packs/javis.gmail/assets/lo.png").unlink()
+
 # Admin bỏ duyệt: lần quét sau xoá bản chép
 luat["duyet"].pop("javis.gmail")
 (tmp / "nguon/loc-ket-noi.json").write_text(json.dumps(luat, ensure_ascii=False), encoding="utf-8")
