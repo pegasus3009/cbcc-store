@@ -33,8 +33,8 @@
       "homepage": "https://github.com/pegasus3009/cbcc-store",
       "download": {
         "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.1.0.zip",
-        "sha256": "0c26c803615f28ad2e08997b5f9539d97c778894fc6cdfd52bc69372fca0c374",
-        "size": 8291
+        "sha256": "544d899d889e4f5b5aa8112f542dff6bbdb83045782449d3e7242fafaadf436a",
+        "size": 8195
       }
     },
     {
@@ -63,8 +63,8 @@
       "homepage": "https://github.com/pegasus3009/cbcc-store",
       "download": {
         "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.vai-tro-0.1.0.zip",
-        "sha256": "abdbf2781ae56855da6cd08b0162d58ec8e38263b3609499d427aeefe2331578",
-        "size": 72655
+        "sha256": "4199fb2905da086376e48431100158c791a7c45829df1421af4c589f130554b0",
+        "size": 71670
       }
     },
     {

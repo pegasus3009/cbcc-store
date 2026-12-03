@@ -6,13 +6,13 @@ Nguồn: `blogminhquy/javis-store@c4782f7`. Gói kết nối tìm thấy: 50. Tr
 
 | Mã gói | Tên | Bản | Ghi chú |
 |---|---|---|---|
-| `javis.gmail` | Gmail | 1.0.2 | chép mới |
-| `javis.google-calendar` | Google Calendar | 1.0.1 | chép mới |
-| `javis.google-sheets` | Google Sheets | 1.0.2 | chép mới |
-| `javis.google-tasks` | Google Tasks | 1.0.5 | chép mới |
-| `javis.google-workspace` | Google Workspace (Gmail, Lịch, Drive, Docs) | 1.0.4 | chép mới |
-| `javis.playwright` | Playwright | 1.0.3 | chép mới |
-| `javis.zalo` | Zalo mở rộng | 2.0.2 | chép mới |
+| `javis.gmail` | Gmail | 1.0.2 | không đổi |
+| `javis.google-calendar` | Google Calendar | 1.0.1 | không đổi |
+| `javis.google-sheets` | Google Sheets | 1.0.2 | không đổi |
+| `javis.google-tasks` | Google Tasks | 1.0.5 | không đổi |
+| `javis.google-workspace` | Google Workspace (Gmail, Lịch, Drive, Docs) | 1.0.4 | không đổi |
+| `javis.playwright` | Playwright | 1.0.3 | không đổi |
+| `javis.zalo` | Zalo mở rộng | 2.0.2 | không đổi |
 
 ## Cân nhắc, chưa đưa vào (7)
 
