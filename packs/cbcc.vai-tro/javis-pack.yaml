@@ -1,0 +1,18 @@
+format: javis-pack
+spec: 1
+id: cbcc.vai-tro
+version: 0.1.0
+name:
+  vi: "Trợ lý theo vị trí công tác"
+  en: "Assistants by public-service position"
+description:
+  vi: "25 trợ lý theo vị trí trong khối Đảng, Chính quyền, MTTQ và đoàn thể cấp xã. Cài kèm gói CBCC OS cơ bản."
+  en: "25 assistants for commune-level Party, government, Fatherland Front positions. Install with CBCC OS basics."
+author:
+  name: "Admin CBCC OS"
+license: MIT
+homepage: "https://github.com/pegasus3009/cbcc-store"
+compat:
+  app: ">=0.646.0"
+provides:
+  agents: [vt-d-01, vt-d-02, vt-d-03, vt-d-04, vt-d-05, vt-d-06, vt-d-07, vt-d-08, vt-cq-01, vt-cq-02, vt-cq-03, vt-cq-04, vt-cq-05, vt-cq-06, vt-cq-07, vt-cq-08, vt-cq-09, vt-cq-10, vt-mt-01, vt-mt-02, vt-mt-03, vt-mt-04, vt-mt-05, vt-mt-06, vt-mt-07]

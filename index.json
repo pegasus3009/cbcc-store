@@ -1,7 +1,7 @@
 {
   "format": "javis-pack-index",
   "format_version": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-12-03",
   "store": {
     "name": "Kho CBCC OS",
     "url": "https://github.com/pegasus3009/cbcc-store"
@@ -29,12 +29,42 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-11-28",
+      "updated": "2026-12-03",
       "homepage": "https://github.com/pegasus3009/cbcc-store",
       "download": {
         "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.1.0.zip",
         "sha256": "0c26c803615f28ad2e08997b5f9539d97c778894fc6cdfd52bc69372fca0c374",
         "size": 8291
+      }
+    },
+    {
+      "id": "cbcc.vai-tro",
+      "kind": "agent",
+      "name": {
+        "vi": "Trợ lý theo vị trí công tác",
+        "en": "Assistants by public-service position"
+      },
+      "description": {
+        "vi": "25 trợ lý theo vị trí trong khối Đảng, Chính quyền, MTTQ và đoàn thể cấp xã. Cài kèm gói CBCC OS cơ bản.",
+        "en": "25 assistants for commune-level Party, government, Fatherland Front positions. Install with CBCC OS basics."
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "Admin CBCC OS"
+      },
+      "category": "cong-vu",
+      "category_label": {
+        "vi": "Công vụ",
+        "en": "Public service"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-12-03",
+      "homepage": "https://github.com/pegasus3009/cbcc-store",
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.vai-tro-0.1.0.zip",
+        "sha256": "abdbf2781ae56855da6cd08b0162d58ec8e38263b3609499d427aeefe2331578",
+        "size": 72655
       }
     }
   ]

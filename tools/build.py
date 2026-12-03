@@ -71,6 +71,36 @@ def kiem_skill(thu_muc: Path, loi: list) -> None:
                 loi.append(f"{ten}: mục Nguồn thiếu dòng '{nhan}'")
 
 
+def kiem_agent(p: Path, loi: list) -> None:
+    ten = f"{p.parent.parent.name}/agents/{p.name}"
+    text = p.read_text(encoding="utf-8")
+    fm = frontmatter(text)
+    if fm.get("type") != "agent":
+        loi.append(f"{ten}: frontmatter phải có type: agent")
+    if fm.get("slug") != p.stem or not SLUG_RE.match(p.stem):
+        loi.append(f"{ten}: slug phải trùng tên tệp, chữ thường không dấu")
+    if not str(fm.get("name") or "").strip():
+        loi.append(f"{ten}: thiếu name")
+    vai = str(fm.get("role") or "").strip()
+    if not vai:
+        loi.append(f"{ten}: thiếu role")
+    elif len(vai) > MO_TA_TOI_DA:
+        loi.append(f"{ten}: role {len(vai)} ký tự, tối đa {MO_TA_TOI_DA}")
+    if not isinstance(fm.get("tags"), list) or not fm["tags"]:
+        loi.append(f"{ten}: tags phải là danh sách không rỗng")
+    if not isinstance(fm.get("skills"), list):
+        loi.append(f"{ten}: skills phải là danh sách")
+    if p.stem.startswith("vt-"):
+        for i in range(7):
+            if f"### PHẦN {i}." not in text:
+                loi.append(f"{ten}: thiếu PHẦN {i}")
+        for cum in ("Phiếu tự kiểm tra", "muc_do", "không tự ban hành"):
+            if cum not in text:
+                loi.append(f"{ten}: PHẦN 6 thiếu '{cum}'")
+    if "\u2014" in text:
+        loi.append(f"{ten}: có gạch dài (em dash)")
+
+
 def kiem_goi(goi: Path, loi: list) -> dict | None:
     mf = goi / "javis-pack.yaml"
     if not mf.is_file():
@@ -96,6 +126,8 @@ def kiem_goi(goi: Path, loi: list) -> dict | None:
     for s in sorted((goi / "skills").iterdir()) if (goi / "skills").is_dir() else []:
         if s.is_dir():
             kiem_skill(s, loi)
+    for s in sorted((goi / "agents").glob("*.md")) if (goi / "agents").is_dir() else []:
+        kiem_agent(s, loi)
     return m
 
 
