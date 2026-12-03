@@ -143,6 +143,11 @@ def dong_zip(goi: Path) -> bytes:
     return buf.getvalue()
 
 
+def noi_dung_zip(du_lieu: bytes) -> dict:
+    with zipfile.ZipFile(io.BytesIO(du_lieu)) as z:
+        return {n: z.read(n) for n in z.namelist()}
+
+
 def muc_chi_muc(m: dict, ten_zip: str, du_lieu: bytes) -> dict:
     loai = [LOAI_THU_MUC[k] for k in LOAI_THU_MUC if (m.get("provides") or {}).get(k)]
     return {
@@ -208,7 +213,16 @@ def main() -> int:
     for goi, m in goi_hop_le:
         ten_zip = f"{m['id']}-{m['version']}.zip"
         du_lieu = dong_zip(goi)
-        (GOC / "dist" / ten_zip).write_bytes(du_lieu)
+        cu = GOC / "dist" / ten_zip
+        if cu.is_file():
+            # Bản đã phát hành thì giữ nguyên bytes: zlib khác máy cho bytes khác, sha256 đổi khi
+            # version không đổi thì máy người dùng thấy gói "bị sửa". Nội dung đổi thì phải tăng version.
+            if noi_dung_zip(cu.read_bytes()) != noi_dung_zip(du_lieu):
+                print(f"KHÔNG ĐẠT: {m['id']} đổi nội dung mà vẫn version {m['version']}: tăng version trong javis-pack.yaml")
+                return 1
+            du_lieu = cu.read_bytes()
+        else:
+            cu.write_bytes(du_lieu)
         muc.append(muc_chi_muc(m, ten_zip, du_lieu))
         print(f"  {ten_zip}  {len(du_lieu)} byte")
     ket_noi, loi_kn = goi_chep_ve({m["id"] for _, m in goi_hop_le})
