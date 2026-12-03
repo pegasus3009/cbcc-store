@@ -1,0 +1,45 @@
+{
+ "_doc": "Luật lọc kết nối từ Javis Store vào Civi Store. Admin sửa tệp này để duyệt hoặc loại gói; job 'Quét Javis Store' chạy mỗi ngày theo đúng luật này. 'duyet': chép về và tự cập nhật. 'can_nhac': không chép, ghi lý do để Admin xem. 'loai_nhom': loại cả nhóm (category). 'loai': loại từng gói. Gói mới không thuộc nhóm nào ở trên thì vào mục 'chờ duyệt' trong báo cáo, không tự chép.",
+ "nguon": {
+  "repo": "blogminhquy/javis-store",
+  "ref": "main",
+  "index": "https://raw.githubusercontent.com/blogminhquy/javis-store/main/index.json"
+ },
+ "app_hien_tai": "0.646.0",
+ "giay_phep_cho_phep": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC"],
+ "duyet": {
+  "javis.google-workspace": "Gmail, Lịch, Drive, Docs, Sheets trong một kết nối OAuth giới hạn phạm vi; dùng cho văn bản, lịch họp, bảng theo dõi.",
+  "javis.gmail": "Thư công vụ qua OAuth chính chủ của Google.",
+  "javis.google-calendar": "Lịch họp, lịch công tác.",
+  "javis.google-sheets": "Bảng theo dõi nhiệm vụ, chỉ tiêu: nhập một lần, dùng nhiều báo cáo.",
+  "javis.google-tasks": "Danh sách việc cá nhân.",
+  "javis.zalo": "Trợ lý Zalo (ưu tiên của CBCC OS). Mọi tool gửi, kết bạn, tìm theo số điện thoại vẫn bị plugin cbcc-zalo-guard chặn tới khi người dùng bật.",
+  "javis.playwright": "Trình duyệt tự động cho kết nối QLVB mức B (tài liệu 08). AI không nhập mật khẩu, không giải captcha, không trình ký."
+ },
+ "can_nhac": {
+  "javis.scrapling": "Thu thập VBQPPL từ trang chính thống được, nhưng có chế độ vượt Cloudflare, giả dạng trình duyệt. Cần Admin chốt danh sách trang được phép cào.",
+  "javis.google-keep": "Không có API chính chủ, dùng master token toàn quyền tài khoản Google.",
+  "javis.notebooklm": "Không có API chính chủ, mượn cookie đăng nhập Google của trình duyệt.",
+  "javis.lark": "Ít dùng trong cơ quan nhà nước; dữ liệu ra máy chủ nước ngoài.",
+  "javis.slack": "Ít dùng trong cơ quan nhà nước; dữ liệu ra máy chủ nước ngoài.",
+  "javis.n8n": "Hữu ích cho đơn vị có máy chủ n8n nội bộ; cần cán bộ kỹ thuật cấu hình.",
+  "javis.github": "Dành cho Admin phát triển năng lực, không cho người dùng cuối."
+ },
+ "loai_nhom": {
+  "ban-hang": "Bán hàng, không thuộc công vụ.",
+  "quang-cao": "Quảng cáo, không thuộc công vụ.",
+  "marketing": "Marketing, không thuộc công vụ.",
+  "mang-xa-hoi": "Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan.",
+  "sang-tao": "Công cụ sáng tạo nội dung thương mại.",
+  "lap-trinh": "Công cụ lập trình, hosting: chỉ dành cho Admin, cài tay khi cần."
+ },
+ "loai": {
+  "javis.composio": "Cổng hơn 500 ứng dụng qua bên thứ ba: khó kiểm soát dữ liệu đi đâu.",
+  "javis.gate": "Cho AI bên ngoài đọc hội thoại của trợ lý: lộ dữ liệu công vụ.",
+  "javis.whatsapp": "Không dùng trong công vụ tại Việt Nam.",
+  "javis.pancake-chat": "Hộp thư bán hàng.",
+  "javis.tiktok-shop-chat": "Hộp thư bán hàng.",
+  "javis.shopee-chat": "Hộp thư bán hàng.",
+  "javis.hostinger": "Hosting web, không thuộc công vụ."
+ }
+}

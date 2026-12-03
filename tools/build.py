@@ -163,6 +163,29 @@ def muc_chi_muc(m: dict, ten_zip: str, du_lieu: bytes) -> dict:
     }
 
 
+def goi_chep_ve(id_cua_minh: set) -> tuple[list, list]:
+    """Mục index của gói kết nối chép từ Javis Store (tools/quet_javis_store.py). Kiểm lại zip có thật, sha256 khớp,
+    không trùng mã với gói của Civi Store, logo nằm trong repo. Trường `_nguon` chỉ để theo dõi, không vào index."""
+    p = GOC / "goc-javis" / "index-ket-noi.json"
+    if not p.is_file():
+        return [], []
+    loi, ra = [], []
+    for m in json.loads(p.read_text(encoding="utf-8")).get("packs", []):
+        pid = m.get("id", "")
+        z = GOC / "dist" / (m.get("_nguon") or {}).get("zip", "")
+        if pid in id_cua_minh:
+            loi.append(f"{pid}: trùng mã với gói của Civi Store")
+        elif not z.is_file():
+            loi.append(f"{pid}: thiếu tệp {z.name} trong dist/")
+        elif hashlib.sha256(z.read_bytes()).hexdigest() != m["download"]["sha256"]:
+            loi.append(f"{pid}: sha256 tệp {z.name} không khớp")
+        elif m.get("icon") and not (GOC / m["icon"]).is_file():
+            loi.append(f"{pid}: thiếu logo {m['icon']}")
+        else:
+            ra.append({k: v for k, v in m.items() if k != "_nguon"})
+    return ra, loi
+
+
 def main() -> int:
     chi_kiem = "--check" in sys.argv
     loi: list = []
@@ -188,11 +211,27 @@ def main() -> int:
         (GOC / "dist" / ten_zip).write_bytes(du_lieu)
         muc.append(muc_chi_muc(m, ten_zip, du_lieu))
         print(f"  {ten_zip}  {len(du_lieu)} byte")
+    ket_noi, loi_kn = goi_chep_ve({m["id"] for _, m in goi_hop_le})
+    if loi_kn:
+        print("KHÔNG ĐẠT (gói chép từ Javis Store):")
+        for d in loi_kn:
+            print("  -", d)
+        return 1
+    muc += ket_noi
+    if ket_noi:
+        print(f"  + {len(ket_noi)} gói kết nối chép từ Javis Store (goc-javis/index-ket-noi.json)")
+    ngay = date.today().isoformat()
+    try:   # Không đổi gói thì giữ ngày cũ: job quét hằng ngày không tạo commit rỗng.
+        cu = json.loads((GOC / "index.json").read_text(encoding="utf-8"))
+        if cu.get("packs") == muc and cu.get("updated"):
+            ngay = cu["updated"]
+    except (OSError, ValueError):
+        pass
     chi_muc = {
         "format": "javis-pack-index",
         "format_version": 1,
-        "updated": date.today().isoformat(),
-        "store": {"name": "Kho CBCC OS", "url": "https://github.com/pegasus3009/cbcc-store"},
+        "updated": ngay,
+        "store": {"name": "Civi Store", "url": "https://github.com/pegasus3009/cbcc-store"},
         "packs": muc,
     }
     (GOC / "index.json").write_text(json.dumps(chi_muc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

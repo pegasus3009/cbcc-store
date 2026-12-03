@@ -3,7 +3,7 @@
   "format_version": 1,
   "updated": "2026-12-03",
   "store": {
-    "name": "Kho CBCC OS",
+    "name": "Civi Store",
     "url": "https://github.com/pegasus3009/cbcc-store"
   },
   "packs": [
@@ -65,6 +65,288 @@
         "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.vai-tro-0.1.0.zip",
         "sha256": "abdbf2781ae56855da6cd08b0162d58ec8e38263b3609499d427aeefe2331578",
         "size": 72655
+      }
+    },
+    {
+      "id": "javis.gmail",
+      "kind": "connector",
+      "name": {
+        "vi": "Gmail"
+      },
+      "description": {
+        "vi": "Gmail qua MCP chính chủ của Google: đọc và tìm thư, soạn NHÁP, gắn nhãn sắp xếp hộp thư. Gửi, trả lời, chuyển tiếp và bỏ thư vào thùng rác chỉ chạy ở mức Toàn quyền. Cần tạo OAuth client của Google 1 lần, khoảng 10 phút."
+      },
+      "version": "1.0.2",
+      "author": {
+        "name": "Javis"
+      },
+      "category": "van-phong",
+      "category_label": {
+        "vi": "Văn phòng"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-11-27",
+      "homepage": "https://git.javisos.com/javis-store/tree/packs/javis.gmail",
+      "icon": "goc-javis/packs/javis.gmail/assets/gmail.webp",
+      "provides": {
+        "connectors": [
+          "gmail"
+        ]
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/javis-gmail-1.0.2.zip",
+        "sha256": "ef62d5d49165ba81fff8f4d5cdabb6bc49be2f0bbcad0e5bef5bb0ff30f6b45d",
+        "size": 16838
+      },
+      "upstream": {
+        "repo": "blogminhquy/javis-store",
+        "ref": "main",
+        "commit": "c4782f74308121383e6fd456c63ad44eb86342d6",
+        "synced": "2026-12-03"
+      }
+    },
+    {
+      "id": "javis.google-calendar",
+      "kind": "connector",
+      "name": {
+        "vi": "Google Calendar"
+      },
+      "description": {
+        "vi": "Lịch Google qua MCP chính chủ của Google: xem lịch, tìm chỗ trống, tạo/sửa sự kiện, nhắc hẹn. Đăng nhập Google trong dashboard, chạy được cả trên VPS. Cần tạo OAuth client + ghi danh Developer Preview của Google 1 lần (~10 phút)."
+      },
+      "version": "1.0.1",
+      "author": {
+        "name": "Javis"
+      },
+      "category": "van-phong",
+      "category_label": {
+        "vi": "Văn phòng"
+      },
+      "tier": "data",
+      "verified": true,
+      "updated": "2026-11-27",
+      "homepage": "https://git.javisos.com/javis-store/tree/packs/javis.google-calendar",
+      "icon": "goc-javis/packs/javis.google-calendar/assets/google-calendar.png",
+      "provides": {
+        "connectors": [
+          "google-calendar"
+        ]
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/javis-google-calendar-1.0.1.zip",
+        "sha256": "02e2dabd6cadca2c97a0139872b7c09cc2b15728d0272278106d0004c4a5d578",
+        "size": 12540
+      },
+      "upstream": {
+        "repo": "blogminhquy/javis-store",
+        "ref": "main",
+        "commit": "c4782f74308121383e6fd456c63ad44eb86342d6",
+        "synced": "2026-12-03"
+      }
+    },
+    {
+      "id": "javis.google-sheets",
+      "kind": "connector",
+      "name": {
+        "vi": "Google Sheets"
+      },
+      "description": {
+        "vi": "Đọc/ghi bảng tính Google: đổ báo cáo doanh thu, tồn kho, công nợ ra Sheets tự động. Đấu bằng service account - không cần đăng nhập."
+      },
+      "version": "1.0.2",
+      "author": {
+        "name": "Javis"
+      },
+      "category": "van-phong",
+      "category_label": {
+        "vi": "Văn phòng"
+      },
+      "tier": "code",
+      "verified": true,
+      "updated": "2026-11-27",
+      "homepage": "https://git.javisos.com/javis-store/tree/packs/javis.google-sheets",
+      "icon": "goc-javis/packs/javis.google-sheets/assets/google-sheets.png",
+      "provides": {
+        "connectors": [
+          "google-sheets"
+        ]
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/javis-google-sheets-1.0.2.zip",
+        "sha256": "e46a55d8b10792bdd34f6ef65226e81481fb4b7d6f8f181160bff0753537ac59",
+        "size": 7522
+      },
+      "upstream": {
+        "repo": "blogminhquy/javis-store",
+        "ref": "main",
+        "commit": "c4782f74308121383e6fd456c63ad44eb86342d6",
+        "synced": "2026-12-03"
+      }
+    },
+    {
+      "id": "javis.google-tasks",
+      "kind": "connector",
+      "name": {
+        "vi": "Google Tasks"
+      },
+      "description": {
+        "vi": "Việc cần làm trong Google Tasks: xem danh sách, thêm việc, đặt hạn, đánh dấu xong. Chỉ xin quyền Tasks, không đụng Gmail hay Drive. Đăng nhập Google bằng OAuth client tự tạo (~10 phút, có hướng dẫn)."
+      },
+      "version": "1.0.5",
+      "author": {
+        "name": "Javis"
+      },
+      "category": "van-phong",
+      "category_label": {
+        "vi": "Văn phòng"
+      },
+      "tier": "code",
+      "verified": true,
+      "updated": "2026-11-27",
+      "homepage": "https://git.javisos.com/javis-store/tree/packs/javis.google-tasks",
+      "icon": "goc-javis/packs/javis.google-tasks/assets/google-tasks.png",
+      "provides": {
+        "connectors": [
+          "google-tasks"
+        ]
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/javis-google-tasks-1.0.5.zip",
+        "sha256": "8a482d67c318bf50037e74d064dddab7846a11e1a3bf0414ca9d4b0304bbfde3",
+        "size": 14201
+      },
+      "upstream": {
+        "repo": "blogminhquy/javis-store",
+        "ref": "main",
+        "commit": "c4782f74308121383e6fd456c63ad44eb86342d6",
+        "synced": "2026-12-03"
+      }
+    },
+    {
+      "id": "javis.google-workspace",
+      "kind": "connector",
+      "name": {
+        "vi": "Google Workspace (Gmail, Lịch, Drive, Docs)"
+      },
+      "description": {
+        "vi": "Gmail, Calendar, Drive, Docs, Sheets, Slides, Forms, Tasks... trong MỘT kết nối. Tạo OAuth client 1 lần, khoảng 10 phút, có hướng dẫn từng bước. Lần đầu gọi tool Google, trình duyệt TRÊN MÁY CHẠY JAVIS mở ra để bấm đồng ý, nên máy phải có màn hình."
+      },
+      "version": "1.0.4",
+      "author": {
+        "name": "Javis"
+      },
+      "category": "van-phong",
+      "category_label": {
+        "vi": "Văn phòng"
+      },
+      "tier": "code",
+      "verified": true,
+      "updated": "2026-11-27",
+      "homepage": "https://git.javisos.com/javis-store/tree/packs/javis.google-workspace",
+      "icon": "goc-javis/packs/javis.google-workspace/assets/google-workspace.png",
+      "provides": {
+        "connectors": [
+          "google-workspace"
+        ]
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/javis-google-workspace-1.0.4.zip",
+        "sha256": "ba90040e67ac0179066078b92cb63b2288a8b9f0c3eb79a782922698fa1b7e5c",
+        "size": 13207
+      },
+      "upstream": {
+        "repo": "blogminhquy/javis-store",
+        "ref": "main",
+        "commit": "c4782f74308121383e6fd456c63ad44eb86342d6",
+        "synced": "2026-12-03"
+      }
+    },
+    {
+      "id": "javis.playwright",
+      "kind": "connector",
+      "name": {
+        "vi": "Playwright",
+        "en": "Playwright"
+      },
+      "description": {
+        "vi": "Điều khiển trình duyệt thật qua Playwright MCP chính chủ của Microsoft: mở trang, đọc cấu trúc trang, điền form, bấm nút, chụp màn hình, xuất PDF, chạy kiểm thử đầu-cuối. Không cần API key. Mặc định chạy hồ sơ TÁCH BIỆT và ẩn cửa sổ.",
+        "en": "Drive a real browser through Microsoft's official Playwright MCP: open pages, read page structure, fill forms, click, screenshot, export PDF, run end-to-end tests. No API key. Defaults to an isolated, headless profile."
+      },
+      "version": "1.0.3",
+      "author": {
+        "name": "Microsoft",
+        "url": "https://github.com/microsoft/playwright-mcp"
+      },
+      "category": "website",
+      "category_label": {
+        "vi": "Website",
+        "en": "Website"
+      },
+      "tier": "code",
+      "verified": true,
+      "updated": "2026-11-16",
+      "homepage": "https://git.javisos.com/javis-store/tree/packs/javis.playwright",
+      "icon": "goc-javis/packs/javis.playwright/assets/playwright.png",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "license": "Apache-2.0",
+      "provides": {
+        "connectors": [
+          "playwright"
+        ]
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/javis-playwright-1.0.3.zip",
+        "sha256": "2d28d1239ff17a9cd7dde4718424c14628b406a12890db522832605885e464ed",
+        "size": 21473
+      },
+      "upstream": {
+        "repo": "blogminhquy/javis-store",
+        "ref": "main",
+        "commit": "c4782f74308121383e6fd456c63ad44eb86342d6",
+        "synced": "2026-12-03"
+      }
+    },
+    {
+      "id": "javis.zalo",
+      "kind": "tool",
+      "name": {
+        "vi": "Zalo mở rộng",
+        "en": "Zalo extras"
+      },
+      "description": {
+        "vi": "Đi kèm kết nối Zalo: gửi ảnh và file, tag đúng người trong nhóm, tạo ghi chú, đọc và sửa ghi chú ghim (giữ nguyên ghim), nhắc hẹn, poll, đọc ảnh người ta gửi trong nhóm (ChatGPT trên gói của bạn tả lại nội dung ảnh cho mọi bộ não), và kết bạn: tìm người theo số điện thoại hay tên bạn bè, xem lời mời chờ duyệt và đã gửi, gửi, nhận, từ chối, rút lại lời mời, và đổi tên khách bằng tên gợi nhớ. Cần Javis 0.73.0 trở lên và đã quét QR Zalo ở trang Kết nối.",
+        "en": "Goes with the Zalo connection: send images and files, tag the right people in a group, create notes, read and edit pinned notes (the pin stays), reminders and polls, read the images people post in a group (ChatGPT on your plan describes them for every brain), and handle friends: find people by phone or by a friend's name, see pending and sent requests, send, accept, reject and withdraw requests, and rename a contact with a nickname. Needs Javis 0.73.0 or newer and Zalo scanned on the Connections page."
+      },
+      "version": "2.0.2",
+      "author": {
+        "name": "Javis"
+      },
+      "category": "nhan-tin",
+      "category_label": {
+        "vi": "Nhắn tin",
+        "en": "Messaging"
+      },
+      "tier": "code",
+      "verified": true,
+      "updated": "2026-12-02",
+      "homepage": "https://git.javisos.com/javis-store/tree/packs/javis.zalo",
+      "icon": "goc-javis/packs/javis.zalo/assets/zalo.png",
+      "provides": {
+        "plugins": [
+          "zalo-extras"
+        ]
+      },
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/javis-zalo-2.0.2.zip",
+        "sha256": "3d80e01a77ac86464efed6407591ce5a53c34954afb61a6efb0c87e9c99d1812",
+        "size": 44498
+      },
+      "upstream": {
+        "repo": "blogminhquy/javis-store",
+        "ref": "main",
+        "commit": "c4782f74308121383e6fd456c63ad44eb86342d6",
+        "synced": "2026-12-03"
       }
     }
   ]

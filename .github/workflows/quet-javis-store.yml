@@ -1,0 +1,62 @@
+name: Quét Javis Store
+
+# Mỗi ngày quét Javis Store trên GitHub, lọc gói kết nối theo nguon/loc-ket-noi.json,
+# chép gói đã duyệt (giữ nguyên sha256) và cập nhật index.json của Civi Store.
+# Gói mới chỉ được ghi vào bao-cao/quet-javis-store.md để Admin duyệt, không tự chép.
+on:
+  schedule:
+    - cron: "23 19 * * *"        # 02:23 giờ Việt Nam
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - nguon/loc-ket-noi.json   # Admin sửa luật thì áp ngay
+      - tools/quet_javis_store.py
+      - tools/build.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quet-javis-store
+  cancel-in-progress: false
+
+jobs:
+  quet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kiểm bộ quét
+        run: python3 tests/test_quet_javis_store.py
+
+      - name: Lấy Javis Store
+        run: |
+          repo=$(python3 -c "import json;print(json.load(open('nguon/loc-ket-noi.json'))['nguon']['repo'])")
+          ref=$(python3 -c "import json;print(json.load(open('nguon/loc-ket-noi.json'))['nguon']['ref'])")
+          git clone -q --depth 1 -b "$ref" "https://github.com/$repo" /tmp/javis-store
+
+      - name: Quét và lọc
+        run: python3 tools/quet_javis_store.py --tu /tmp/javis-store
+
+      - name: Đóng gói Civi Store
+        run: python3 tools/build.py
+
+      - name: Báo cáo
+        run: cat bao-cao/quet-javis-store.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ghi thay đổi
+        run: |
+          if [ -z "$(git status --porcelain -- goc-javis dist index.json)" ]; then
+            echo "Không có gói nào đổi."; exit 0
+          fi
+          git config user.name "civi-store-bot"
+          git config user.email "civi-store-bot@users.noreply.github.com"
+          git add goc-javis dist index.json bao-cao
+          git commit -qm "Quét Javis Store $(date -u +%F): cập nhật gói kết nối đã duyệt"
+          git push

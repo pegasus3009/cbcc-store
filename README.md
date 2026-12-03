@@ -1,4 +1,4 @@
-# Kho CBCC OS
+# Civi Store
 
 Kho quy trình, skill, agent công vụ cho [CBCC OS](https://github.com/pegasus3009/cbcc-os). Mọi mục do **Admin CBCC OS** duyệt theo [Hiến chương skill](HIEN-CHUONG.md). Định dạng gói và chỉ mục giống Javis Store, nên CBCC OS (và Javis OS 0.646.0 trở lên) cài được trực tiếp.
 
@@ -8,13 +8,28 @@ Kho chỉ chứa **mẫu**: không chứa văn bản nội bộ, dữ liệu cá
 | Gói | Phiên bản | Gồm |
 |---|---|---|
 | `cbcc.co-ban` - CBCC OS cơ bản | 0.1.0 | `dv-ho-so-cong-vu` (khai báo hồ sơ công vụ), `dv-tiep-nhan-van-ban-den` (văn bản đến → phiếu nhiệm vụ, kèm bộ ca thử) |
+| `cbcc.vai-tro` - Trợ lý theo vị trí công tác | 0.1.0 | 25 agent `vt-<mã>` khối Đảng, Chính quyền, MTTQ (nguồn mẫu FINE AI, sinh bằng `tools/sinh_vai_tro.py`) |
+| 7 gói kết nối chép từ Javis Store | theo Javis Store | Google Workspace, Gmail, Google Calendar, Google Sheets, Google Tasks, Zalo mở rộng, Playwright. Danh sách hiện tại: `bao-cao/quet-javis-store.md` |
+
+## Kết nối lọc từ Javis Store
+Job **Quét Javis Store** (`.github/workflows/quet-javis-store.yml`) chạy mỗi ngày lúc 02:23 giờ Việt Nam, khi Admin sửa luật, hoặc bấm tay ở tab Actions:
+1. Clone `blogminhquy/javis-store`, lấy mọi gói kết nối (cung cấp `connectors`, `channels`, hoặc có tên trong luật).
+2. Lọc theo `nguon/loc-ket-noi.json`: `duyet` (chép về), `can_nhac`, `loai`, `loai_nhom` (không chép, ghi lý do). Gói được duyệt còn phải có giấy phép mở, chạy được trên bản Civi hiện tại và khớp sha256.
+3. Chép **nguyên vẹn** tệp zip (giữ sha256 của Javis Store), mã nguồn và logo vào `goc-javis/`; Javis lên bản mới thì tự cập nhật; gói bị bỏ duyệt thì bị dọn.
+4. Gói mới chưa có trong luật **không tự chép**: nằm ở mục "Chờ duyệt" của `bao-cao/quet-javis-store.md` và bản tóm tắt của lần chạy. Admin duyệt bằng cách thêm mã gói vào `duyet`.
+
+Gói chép về vẫn đi qua mọi rào của CBCC OS: gói có mã Python cài xong ở trạng thái tắt; tool gửi Zalo bị `cbcc-zalo-guard` chặn; tài liệu mật, nội bộ bị `cbcc-an-toan` chặn.
 
 ## Cấu trúc
 ```
 packs/<id>/            nguồn của từng gói (javis-pack.yaml, skills/, agents/, workflows/)
 dist/<id>-<ver>.zip    gói đã đóng, CBCC OS tải về từ đây
 index.json             chỉ mục CBCC OS đọc (định dạng javis-pack-index)
-tools/build.py         kiểm Hiến chương, đóng zip tất định, viết lại index.json
+tools/build.py         kiểm Hiến chương, đóng zip tất định, gộp gói kết nối chép về, viết lại index.json
+tools/quet_javis_store.py  quét Javis Store, lọc kết nối, chép gói đã duyệt
+nguon/loc-ket-noi.json Admin duyệt / loại gói kết nối tại đây
+goc-javis/             bản chép gói kết nối từ Javis Store (mã nguồn, logo, index-ket-noi.json)
+bao-cao/               báo cáo lần quét gần nhất
 HIEN-CHUONG.md         luật bắt buộc cho mọi skill
 ```
 
