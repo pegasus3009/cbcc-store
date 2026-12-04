@@ -9,16 +9,16 @@
   "packs": [
     {
       "id": "cbcc.co-ban",
-      "kind": "skill",
+      "kind": "bundle",
       "name": {
         "vi": "CBCC OS cơ bản",
         "en": "CBCC OS basics"
       },
       "description": {
-        "vi": "Bộ khởi đầu cho cán bộ, công chức cấp xã: khai báo hồ sơ công vụ, tiếp nhận văn bản đến thành phiếu nhiệm vụ.",
-        "en": "Starter set for commune-level officials: civil-service profile, incoming documents into task cards."
+        "vi": "Bộ khởi đầu cho cán bộ, công chức cấp xã: hồ sơ công vụ, tiếp nhận văn bản đến, quy trình dự thảo chuẩn, kiểm thể thức, căn cứ, thẩm quyền, báo cáo định kỳ.",
+        "en": "Starter set for commune-level officials: civil-service profile, incoming documents, standard drafting process, format and legal-basis checks, periodic reports."
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "Admin CBCC OS"
       },
@@ -32,9 +32,9 @@
       "updated": "2026-12-04",
       "homepage": "https://github.com/pegasus3009/cbcc-store",
       "download": {
-        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.1.0.zip",
-        "sha256": "544d899d889e4f5b5aa8112f542dff6bbdb83045782449d3e7242fafaadf436a",
-        "size": 8195
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.2.0.zip",
+        "sha256": "318915bde3fc90b8d55c7f32b0c18a1f021202913ddb503265ad598cce2d0429",
+        "size": 23418
       }
     },
     {

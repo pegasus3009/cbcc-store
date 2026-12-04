@@ -1,13 +1,13 @@
 format: javis-pack
 spec: 1
 id: cbcc.co-ban
-version: 0.1.0
+version: 0.2.0
 name:
   vi: "CBCC OS cơ bản"
   en: "CBCC OS basics"
 description:
-  vi: "Bộ khởi đầu cho cán bộ, công chức cấp xã: khai báo hồ sơ công vụ, tiếp nhận văn bản đến thành phiếu nhiệm vụ."
-  en: "Starter set for commune-level officials: civil-service profile, incoming documents into task cards."
+  vi: "Bộ khởi đầu cho cán bộ, công chức cấp xã: hồ sơ công vụ, tiếp nhận văn bản đến, quy trình dự thảo chuẩn, kiểm thể thức, căn cứ, thẩm quyền, báo cáo định kỳ."
+  en: "Starter set for commune-level officials: civil-service profile, incoming documents, standard drafting process, format and legal-basis checks, periodic reports."
 author:
   name: "Admin CBCC OS"
 license: MIT
@@ -15,4 +15,6 @@ homepage: "https://github.com/pegasus3009/cbcc-store"
 compat:
   app: ">=0.646.0"
 provides:
-  skills: [dv-ho-so-cong-vu, dv-tiep-nhan-van-ban-den]
+  skills: [dv-ho-so-cong-vu, dv-tiep-nhan-van-ban-den, dv-quy-trinh-du-thao, dv-kiem-tra-the-thuc, dv-kiem-tra-can-cu-tham-quyen, dv-soan-bao-cao-dinh-ky]
+  agents: [tham-muu-du-thao, kiem-tra-du-thao]
+  workflows: [dv-du-thao-chuan]

@@ -1,7 +1,7 @@
 ---
 name: Tiếp nhận văn bản đến
 slug: dv-tiep-nhan-van-ban-den
-description: Đọc văn bản đến (PDF, Word, ảnh, từ QLVB hoặc Zalo), trích số ký hiệu, trích yếu, nội dung giao việc, hạn xử lý; lập phiếu nhiệm vụ nháp.
+description: "Đọc văn bản đến (PDF, Word, ảnh, từ QLVB hoặc Zalo), trích số ký hiệu, trích yếu, nội dung giao việc, hạn xử lý; lập phiếu nhiệm vụ nháp."
 group: Văn bản đến
 version: 1.0.0
 pham_vi: TP.HCM (QLVB qlvb.tphcm.gov.vn); dùng được nơi khác, đổi tên hệ thống

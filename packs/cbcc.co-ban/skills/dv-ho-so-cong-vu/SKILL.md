@@ -1,7 +1,7 @@
 ---
 name: Hồ sơ công vụ
 slug: dv-ho-so-cong-vu
-description: Khai báo, xem, sửa hồ sơ công vụ (đơn vị, chức vụ theo QĐ 368, vị trí việc làm, lĩnh vực, quyền); chọn skill CBCC phù hợp theo hồ sơ.
+description: "Khai báo, xem, sửa hồ sơ công vụ (đơn vị, chức vụ theo QĐ 368, vị trí việc làm, lĩnh vực, quyền); chọn skill CBCC phù hợp theo hồ sơ."
 group: CBCC OS
 version: 0.1.0
 pham_vi: Toàn quốc; bậc chức vụ có phân biệt Hà Nội, TP.HCM
