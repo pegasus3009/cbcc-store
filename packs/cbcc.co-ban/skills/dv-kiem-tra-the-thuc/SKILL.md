@@ -50,7 +50,7 @@ Gọi tool `cbcc_kiem_the_thuc` với `path` của tệp và `loai` (`hanh-chinh
 Đối chiếu từng thành phần chính ở Điều 8 Nghị định 30/2020/NĐ-CP:
 1. Quốc hiệu và Tiêu ngữ: đúng chữ; Tiêu ngữ có gạch nối, cách hai bên; có đường kẻ dưới.
 2. Tên cơ quan ban hành; tên cơ quan chủ quản trực tiếp nếu có. Từ 01/7/2025 cấp xã không còn cơ quan chủ quản cấp huyện; đối chiếu theo cách đơn vị đang ghi trên văn bản đã ban hành.
-3. Số, ký hiệu: chữ viết tắt tên loại văn bản và tên cơ quan đúng bảng chữ viết tắt ở Phụ lục III; số dưới 10 có số 0 phía trước; không có dấu cách trong ký hiệu.
+3. Số, ký hiệu: chữ viết tắt tên loại văn bản đúng Phụ lục III; viết tắt tên cơ quan theo cách đơn vị đã đăng ký, dùng thống nhất; số dưới 10 có số 0 phía trước; không có dấu cách trong ký hiệu.
 4. Địa danh và thời gian ban hành: địa danh đúng tên đơn vị hành chính hiện tại sau sắp xếp.
 5. Tên loại và trích yếu nội dung: tên loại đúng (báo cáo, kế hoạch...); công văn có "V/v".
 6. Nội dung: bố cục phần, mục, điều, khoản, điểm đúng cách đánh số; viết hoa theo Phụ lục II Nghị định 30/2020/NĐ-CP.
