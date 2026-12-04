@@ -297,7 +297,11 @@ def main() -> int:
         dong += [f"| `{a}` | {b} | {c} | {d} |" for a, b, c, d in sorted(nhom[k])]
         dong.append("")
     BAO_CAO.parent.mkdir(exist_ok=True)
-    BAO_CAO.write_text("\n".join(dong), encoding="utf-8")
+    moi = "\n".join(dong)
+    cu_bc = BAO_CAO.read_text(encoding="utf-8") if BAO_CAO.is_file() else ""
+    # Chỉ khác dòng ngày: giữ báo cáo cũ, để job hằng ngày không tạo commit rỗng.
+    if cu_bc.split("\n", 1)[1:] != moi.split("\n", 1)[1:]:
+        BAO_CAO.write_text(moi, encoding="utf-8")
     print(f"Kết nối: {tong}; duyệt {len(nhom['duyet'])}, chờ duyệt {len(nhom['cho_duyet'])}, "
           f"không đạt {len(nhom['khong_dat'])}, cân nhắc {len(nhom['can_nhac'])}, loại {len(nhom['loai'])}")
     return 0
