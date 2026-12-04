@@ -1,7 +1,7 @@
 {
   "format": "javis-pack-index",
   "format_version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "store": {
     "name": "Civi Store",
     "url": "https://github.com/pegasus3009/cbcc-store"
@@ -29,7 +29,7 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-12-03",
+      "updated": "2026-12-04",
       "homepage": "https://github.com/pegasus3009/cbcc-store",
       "download": {
         "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.1.0.zip",
@@ -59,7 +59,7 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-12-03",
+      "updated": "2026-12-04",
       "homepage": "https://github.com/pegasus3009/cbcc-store",
       "download": {
         "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.vai-tro-0.1.0.zip",
