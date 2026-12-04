@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent
@@ -35,15 +36,20 @@ def nap(tmp: Path):
     return q
 
 
-def tao_goi(nguon: Path, pid: str, ver: str, cat: str, provides: dict, lic="MIT", app=">=0.55.27", noi_dung=b"x", kind="connector"):
+def tao_goi(nguon: Path, pid: str, ver: str, cat: str, provides: dict, lic="MIT", app=">=0.55.27", noi_dung=b"x",
+            kind="connector", lic_zip=None, ten_zip=None):
     d = nguon / "packs" / pid
     (d / "assets").mkdir(parents=True, exist_ok=True)
     (d / "javis-pack.yaml").write_text(f"id: {pid}\nversion: {ver}\nlicense: {lic}\ncompat:\n  app: \"{app}\"\n",
                                        encoding="utf-8")
     (d / "assets/logo.png").write_bytes(b"\x89PNG")
-    z = nguon / "dist" / f"{pid.replace('.', '-')}-{ver}.zip"
+    z = nguon / "dist" / (ten_zip or f"{pid.replace('.', '-')}-{ver}.zip")
     z.parent.mkdir(exist_ok=True)
-    z.write_bytes(noi_dung + ver.encode())
+    # Zip phát hành thật: có javis-pack.yaml bên trong (giấy phép có thể khác mã nguồn để kiểm B2).
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr(zipfile.ZipInfo("javis-pack.yaml", (2020, 1, 1, 0, 0, 0)),
+                    f"id: {pid}\nversion: {ver}\nlicense: {lic_zip or lic}\ncompat:\n  app: \"{app}\"\n")
+        zf.writestr(zipfile.ZipInfo("data.bin", (2020, 1, 1, 0, 0, 0)), noi_dung + ver.encode())
     return {"id": pid, "kind": kind, "name": {"vi": pid}, "version": ver, "category": cat, "tier": "data",
             "provides": provides, "icon": f"packs/{pid}/assets/logo.png",
             "download": {"url": f"dist/{z.name}", "sha256": hashlib.sha256(z.read_bytes()).hexdigest(),
@@ -82,7 +88,7 @@ ci = json.loads((tmp / "goc-javis/index-ket-noi.json").read_text(encoding="utf-8
 ids = [m["id"] for m in ci["packs"]]
 bc = (tmp / "bao-cao/quet-javis-store.md").read_text(encoding="utf-8")
 check("chỉ chép gói đã duyệt và đạt kiểm tra", ids == ["javis.gmail"], str(ids))
-check("gói cần app mới hơn: không chép, báo lý do", "cần app >= 0.700.0" in bc)
+check("gói cần app mới hơn: không chép, báo lý do", "cần app >=0.700.0" in bc)
 check("giấy phép đóng: không chép, báo lý do", "PolyForm-Noncommercial" in bc and "javis.dong" not in ids)
 check("cân nhắc, loại nhóm, loại từng gói đều ghi lý do", "token" in bc and "bán hàng" in bc and "lộ" in bc)
 check("gói không phải kết nối (skill) không vào báo cáo", "javis.skill-x" not in bc)
@@ -139,6 +145,45 @@ q.main()
 ci = json.loads((tmp / "goc-javis/index-ket-noi.json").read_text(encoding="utf-8"))
 check("bỏ duyệt: gói rời Civi Store, tệp bị dọn", ci["packs"] == [] and not list((tmp / "dist").glob("javis-gmail-*"))
       and not (tmp / "goc-javis/packs/javis.gmail").exists())
+
+# ---- Nhóm B (04/12/2026) ----
+# B6: so phiên bản đủ 3 số; B1: cú pháp compat
+check("B6 '1.2' bằng '1.2.0'", q._ver("1.2") == q._ver("1.2.0"))
+for dai, ban, mong in [(">=0.55.27", "0.646.0", True), (">=0.700.0", "0.646.0", False), ("^0.646.0", "0.646.3", True),
+                       ("^0.640.0", "0.646.0", False), ("~0.646", "0.646.9", True), (">=0.60 <0.646", "0.646.0", False),
+                       (">=0.60, <1.0", "0.646.0", True), ("0.646.0", "0.646.0", True), ("whatsapp:1.0", "0.646.0", False),
+                       (">= 0.55", "0.646.0", True), ("", "0.646.0", True), ("latest", "0.646.0", False)]:
+    check(f"B1 compat {dai!r} với {ban}: {'khớp' if mong else 'không khớp'}", q.hop_compat(dai, ban)[0] is mong,
+          str(q.hop_compat(dai, ban)))
+
+luat["duyet"]["javis.gmail"] = "thư"
+luat["duyet"]["javis.lech"] = "giấy phép trong zip khác mã nguồn"
+luat["duyet"]["javis.trung"] = "mã trùng"
+luat["duyet"]["javis.dung-ten"] = "tên zip trùng gói riêng"
+(tmp / "nguon/loc-ket-noi.json").write_text(json.dumps(luat, ensure_ascii=False), encoding="utf-8")
+(tmp / "dist").mkdir(exist_ok=True)
+(tmp / "dist/javis-dung-ten-1.0.0.zip").write_bytes(b"GOI RIENG CUA CIVI STORE")
+g1 = tao_goi(nguon, "javis.gmail", "1.4.0", "van-phong", {"connectors": ["gmail"]})
+g1["price"] = 99000
+g1["purchase_url"] = "https://mua.example"
+packs = [g1,
+         tao_goi(nguon, "javis.lech", "1.0.0", "van-phong", {"connectors": ["l"]}, lic_zip="PolyForm-Noncommercial-1.0.0"),
+         tao_goi(nguon, "javis.trung", "1.0.0", "van-phong", {"connectors": ["t"]}),
+         tao_goi(nguon, "javis.trung", "1.0.1", "van-phong", {"connectors": ["t"]}),
+         tao_goi(nguon, "javis.dung-ten", "1.0.0", "van-phong", {"connectors": ["d"]})]
+ghi_index(nguon, packs)
+q.main()
+ci = json.loads((tmp / "goc-javis/index-ket-noi.json").read_text(encoding="utf-8"))
+bc = (tmp / "bao-cao/quet-javis-store.md").read_text(encoding="utf-8")
+ids = [m["id"] for m in ci["packs"]]
+check("B2 giấy phép đọc từ zip phát hành (zip đóng, mã nguồn MIT): không chép", "javis.lech" not in ids
+      and "PolyForm" in bc, str(ids))
+check("B3 tên zip trùng gói riêng của Civi Store: không chép, không đè",
+      "javis.dung-ten" not in ids and (tmp / "dist/javis-dung-ten-1.0.0.zip").read_bytes() == b"GOI RIENG CUA CIVI STORE")
+check("B4 mã gói trùng trong index: không chép, báo lý do", "javis.trung" not in ids and "xuất hiện 2 lần" in bc)
+gm = next((m for m in ci["packs"] if m["id"] == "javis.gmail"), {})
+check("B5 chỉ giữ trường cần: bỏ price, purchase_url", gm and "price" not in gm and "purchase_url" not in gm
+      and gm.get("name") and gm.get("upstream"), str(sorted(gm)))
 
 shutil.rmtree(tmp, ignore_errors=True)
 shutil.rmtree(nguon, ignore_errors=True)
