@@ -18,7 +18,7 @@
         "vi": "Bộ khởi đầu cho cán bộ, công chức cấp xã: hồ sơ công vụ, tiếp nhận văn bản đến, quy trình dự thảo chuẩn, kiểm thể thức, căn cứ, thẩm quyền, báo cáo định kỳ.",
         "en": "Starter set for commune-level officials: civil-service profile, incoming documents, standard drafting process, format and legal-basis checks, periodic reports."
       },
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "Admin CBCC OS"
       },
@@ -32,9 +32,9 @@
       "updated": "2026-12-04",
       "homepage": "https://github.com/pegasus3009/cbcc-store",
       "download": {
-        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.2.0.zip",
-        "sha256": "318915bde3fc90b8d55c7f32b0c18a1f021202913ddb503265ad598cce2d0429",
-        "size": 23418
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.2.1.zip",
+        "sha256": "8ca5dc7cf280270a85ffc4ec9521d2da8e15f25fdd1e52a307cad768616c72e4",
+        "size": 23431
       }
     },
     {

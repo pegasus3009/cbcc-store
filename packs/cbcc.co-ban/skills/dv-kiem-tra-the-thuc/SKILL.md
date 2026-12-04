@@ -19,7 +19,7 @@ nguoi_duyet: Admin CBCC OS
 ## Nguồn
 - **Bắt buộc**:
   - Chính dự thảo cần kiểm.
-  - Nghị định 30/2020/NĐ-CP về công tác văn thư (Điều 8 về thành phần thể thức; Phụ lục I về kỹ thuật trình bày; Phụ lục III về mẫu), bản trong `sources/01-vbqppl/` nếu có.
+  - Nghị định 30/2020/NĐ-CP về công tác văn thư (Điều 8 về thành phần thể thức; Phụ lục I về kỹ thuật trình bày; Phụ lục II về viết hoa; Phụ lục III về chữ viết tắt tên loại và mẫu), bản trong `sources/01-vbqppl/` nếu có.
   - Với văn bản quy phạm pháp luật (quyết định QPPL của UBND cấp xã, nghị quyết QPPL của HĐND cấp xã): Phụ lục I Nghị định 78/2025/NĐ-CP được sửa đổi bởi Nghị định 187/2025/NĐ-CP.
 - **Tham khảo**: quy chế công tác văn thư của đơn vị, văn bản tốt đơn vị đã ban hành (`sources/03-van-ban-don-vi/`), mẫu trong `mau-van-ban/`.
 - **Cấm**:
@@ -50,7 +50,7 @@ Gọi tool `cbcc_kiem_the_thuc` với `path` của tệp và `loai` (`hanh-chinh
 Đối chiếu từng thành phần chính ở Điều 8 Nghị định 30/2020/NĐ-CP:
 1. Quốc hiệu và Tiêu ngữ: đúng chữ; Tiêu ngữ có gạch nối, cách hai bên; có đường kẻ dưới.
 2. Tên cơ quan ban hành; tên cơ quan chủ quản trực tiếp nếu có. Từ 01/7/2025 cấp xã không còn cơ quan chủ quản cấp huyện; đối chiếu theo cách đơn vị đang ghi trên văn bản đã ban hành.
-3. Số, ký hiệu: chữ viết tắt tên loại văn bản và tên cơ quan đúng bảng viết tắt ở Phụ lục I; số dưới 10 có số 0 phía trước; không có dấu cách trong ký hiệu.
+3. Số, ký hiệu: chữ viết tắt tên loại văn bản và tên cơ quan đúng bảng chữ viết tắt ở Phụ lục III; số dưới 10 có số 0 phía trước; không có dấu cách trong ký hiệu.
 4. Địa danh và thời gian ban hành: địa danh đúng tên đơn vị hành chính hiện tại sau sắp xếp.
 5. Tên loại và trích yếu nội dung: tên loại đúng (báo cáo, kế hoạch...); công văn có "V/v".
 6. Nội dung: bố cục phần, mục, điều, khoản, điểm đúng cách đánh số; viết hoa theo Phụ lục II Nghị định 30/2020/NĐ-CP.
