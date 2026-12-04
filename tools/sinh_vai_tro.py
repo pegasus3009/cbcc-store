@@ -115,21 +115,36 @@ def main() -> int:
     if len(roles) != 25 or len({r["id"] for r in roles}) != 25:
         print(f"Nguồn phải có đúng 25 vai trò khu vực công, đang có {len(roles)}")
         return 1
+    # Phiên bản: lấy từ manifest đang có (không ghi cứng), --version để tăng. build.py báo lỗi nếu nội dung
+    # đổi mà version không đổi, nên quên tăng là biết ngay.
+    cu = GOI / "javis-pack.yaml"
+    m = re.search(r"^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$", cu.read_text(encoding="utf-8"), re.M) if cu.is_file() else None
+    ban = sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else (m.group(1) if m else "0.1.0")
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", ban):
+        print(f"--version phải dạng X.Y.Z, nhận {ban!r}")
+        return 1
     ngay = date.today().isoformat()
     thu_muc = GOI / "agents"
+    # Agent không đổi gì ngoài ngày: giữ tệp cũ, để zip không đổi vô cớ.
+    cu_agent = {f.name: f.read_text(encoding="utf-8") for f in thu_muc.glob("*.md")} if thu_muc.is_dir() else {}
     if thu_muc.exists():
         shutil.rmtree(thu_muc)
     thu_muc.mkdir(parents=True)
     slugs = []
+    bo_ngay = re.compile(r"^updated: .*$", re.M)
     for r in roles:
         s = slug_cua(r["id"])
-        (thu_muc / f"{s}.md").write_text(tep_agent(r, ngay), encoding="utf-8")
+        moi = tep_agent(r, ngay)
+        c = cu_agent.get(f"{s}.md")
+        if c is not None and bo_ngay.sub("", c) == bo_ngay.sub("", moi):
+            moi = c
+        (thu_muc / f"{s}.md").write_text(moi, encoding="utf-8")
         slugs.append(s)
     (GOI / "javis-pack.yaml").write_text("\n".join([
         "format: javis-pack",
         "spec: 1",
         "id: cbcc.vai-tro",
-        "version: 0.1.0",
+        f"version: {ban}",
         "name:",
         '  vi: "Trợ lý theo vị trí công tác"',
         '  en: "Assistants by public-service position"',

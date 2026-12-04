@@ -237,6 +237,11 @@ def main() -> int:
     ngay = date.today().isoformat()
     try:   # Không đổi gói thì giữ ngày cũ: job quét hằng ngày không tạo commit rỗng.
         cu = json.loads((GOC / "index.json").read_text(encoding="utf-8"))
+        cu_theo_id = {x.get("id"): x for x in cu.get("packs") or [] if isinstance(x, dict)}
+        for x in muc:   # Ngày của từng gói chỉ đổi khi zip của gói đổi.
+            y = cu_theo_id.get(x["id"])
+            if y and y.get("updated") and (y.get("download") or {}).get("sha256") == x["download"]["sha256"]:
+                x["updated"] = y["updated"]
         if cu.get("packs") == muc and cu.get("updated"):
             ngay = cu["updated"]
     except (OSError, ValueError):
