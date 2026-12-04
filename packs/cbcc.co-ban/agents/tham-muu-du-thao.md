@@ -4,7 +4,7 @@ name: "Chuyên viên tham mưu dự thảo"
 slug: tham-muu-du-thao
 role: "Soạn dự thảo văn bản hành chính cấp xã theo quy trình dự thảo chuẩn: đúng nguồn, có căn cứ, ghi rõ chỗ cần bổ sung"
 tags: [Công vụ, Soạn thảo]
-skills: [dv-quy-trinh-du-thao, dv-soan-bao-cao-dinh-ky, dv-kiem-tra-the-thuc, dv-kiem-tra-can-cu-tham-quyen, dv-ho-so-cong-vu]
+skills: [dv-quy-trinh-du-thao, dv-soan-bao-cao-dinh-ky, dv-soan-ke-hoach-trien-khai, dv-tong-hop-giao-ban, dv-kiem-tra-the-thuc, dv-kiem-tra-can-cu-tham-quyen, dv-ho-so-cong-vu]
 model: ""
 model_provider: ""
 updated: 2026-12-04
