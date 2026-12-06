@@ -1,6 +1,6 @@
-# Quét Javis Store - 2026-12-04
+# Quét Javis Store - 2026-12-06
 
-Nguồn: `blogminhquy/javis-store@c4782f7`. Gói kết nối tìm thấy: 50. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
+Nguồn: `blogminhquy/javis-store@219f7b9`. Gói kết nối tìm thấy: 51. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
 
 ## Đã duyệt, có trong Civi Store (7)
 
@@ -13,6 +13,12 @@ Nguồn: `blogminhquy/javis-store@c4782f7`. Gói kết nối tìm thấy: 50. Tr
 | `javis.google-workspace` | Google Workspace (Gmail, Lịch, Drive, Docs) | 1.0.4 | không đổi |
 | `javis.playwright` | Playwright | 1.0.3 | không đổi |
 | `javis.zalo` | Zalo mở rộng | 2.0.2 | không đổi |
+
+## Chờ duyệt (gói mới, Admin quyết) (1)
+
+| Mã gói | Tên | Bản | Ghi chú |
+|---|---|---|---|
+| `javis.kakaotalk` | KakaoTalk PC | 1.0.0 | gói mới, chưa có trong luật |
 
 ## Cân nhắc, chưa đưa vào (7)
 
