@@ -1,6 +1,6 @@
-# Quét Javis Store - 2026-12-06
+# Quét Javis Store - 2026-12-08
 
-Nguồn: `blogminhquy/javis-store@219f7b9`. Gói kết nối tìm thấy: 51. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
+Nguồn: `blogminhquy/javis-store@8455b80`. Gói kết nối tìm thấy: 52. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
 
 ## Đã duyệt, có trong Civi Store (7)
 
@@ -14,11 +14,12 @@ Nguồn: `blogminhquy/javis-store@219f7b9`. Gói kết nối tìm thấy: 51. Tr
 | `javis.playwright` | Playwright | 1.0.3 | không đổi |
 | `javis.zalo` | Zalo mở rộng | 2.0.2 | không đổi |
 
-## Chờ duyệt (gói mới, Admin quyết) (1)
+## Chờ duyệt (gói mới, Admin quyết) (2)
 
 | Mã gói | Tên | Bản | Ghi chú |
 |---|---|---|---|
 | `javis.kakaotalk` | KakaoTalk PC | 1.0.0 | gói mới, chưa có trong luật |
+| `javis.wechat` | WeChat cá nhân | 1.0.0 | gói mới, chưa có trong luật |
 
 ## Cân nhắc, chưa đưa vào (7)
 
@@ -41,7 +42,7 @@ Nguồn: `blogminhquy/javis-store@219f7b9`. Gói kết nối tìm thấy: 51. Tr
 | `javis.cloudflare-oauth` | Cloudflare (đăng nhập web) | 1.0.0 | nhóm 'lap-trinh': Công cụ lập trình, hosting: chỉ dành cho Admin, cài tay khi cần. |
 | `javis.composio` | Composio | 1.0.2 | Cổng hơn 500 ứng dụng qua bên thứ ba: khó kiểm soát dữ liệu đi đâu. |
 | `javis.facebook-monitor` | Theo dõi Facebook (Apify) | 1.1.0 | nhóm 'mang-xa-hoi': Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan. |
-| `javis.gate` | Javis Gate | 2.2.4 | Cho AI bên ngoài đọc hội thoại của trợ lý: lộ dữ liệu công vụ. |
+| `javis.gate` | Javis Gate | 2.2.5 | Cho AI bên ngoài đọc hội thoại của trợ lý: lộ dữ liệu công vụ. |
 | `javis.google-ads` | Google Ads | 1.0.2 | nhóm 'quang-cao': Quảng cáo, không thuộc công vụ. |
 | `javis.google-analytics` | Google Analytics (GA4) | 1.0.0 | nhóm 'marketing': Marketing, không thuộc công vụ. |
 | `javis.google-merchant-center` | Google Merchant Center | 1.0.0 | nhóm 'quang-cao': Quảng cáo, không thuộc công vụ. |
