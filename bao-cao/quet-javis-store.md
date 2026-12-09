@@ -1,6 +1,6 @@
-# Quét Javis Store - 2026-12-08
+# Quét Javis Store - 2026-12-09
 
-Nguồn: `blogminhquy/javis-store@8455b80`. Gói kết nối tìm thấy: 52. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
+Nguồn: `blogminhquy/javis-store@0f7c61f`. Gói kết nối tìm thấy: 52. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
 
 ## Đã duyệt, có trong Civi Store (7)
 
@@ -19,7 +19,7 @@ Nguồn: `blogminhquy/javis-store@8455b80`. Gói kết nối tìm thấy: 52. Tr
 | Mã gói | Tên | Bản | Ghi chú |
 |---|---|---|---|
 | `javis.kakaotalk` | KakaoTalk PC | 1.0.0 | gói mới, chưa có trong luật |
-| `javis.wechat` | WeChat cá nhân | 1.0.0 | gói mới, chưa có trong luật |
+| `javis.wechat` | WeChat cá nhân | 1.0.1 | gói mới, chưa có trong luật |
 
 ## Cân nhắc, chưa đưa vào (7)
 
@@ -70,6 +70,6 @@ Nguồn: `blogminhquy/javis-store@8455b80`. Gói kết nối tìm thấy: 52. Tr
 | `javis.tts-dropship` | TTS Dropship (thitruongsi.com) | 1.1.2 | nhóm 'ban-hang': Bán hàng, không thuộc công vụ. |
 | `javis.webcake-landing` | Webcake Landing | 1.0.1 | nhóm 'marketing': Marketing, không thuộc công vụ. |
 | `javis.webcake-landing-web` | Webcake Landing (đăng nhập web) | 1.0.0 | nhóm 'marketing': Marketing, không thuộc công vụ. |
-| `javis.whatsapp` | WhatsApp cá nhân | 1.0.3 | Không dùng trong công vụ tại Việt Nam. |
+| `javis.whatsapp` | WhatsApp cá nhân | 1.0.4 | Không dùng trong công vụ tại Việt Nam. |
 | `javis.x-twitter` | X (Twitter) | 1.0.0 | nhóm 'mang-xa-hoi': Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan. |
 | `javis.zernio` | Zernio: Đăng bài và nhắn tin đa kênh | 1.2.1 | nhóm 'mang-xa-hoi': Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan. |
