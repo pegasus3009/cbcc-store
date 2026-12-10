@@ -1,6 +1,6 @@
-# Quét Javis Store - 2026-12-09
+# Quét Javis Store - 2026-12-10
 
-Nguồn: `blogminhquy/javis-store@0f7c61f`. Gói kết nối tìm thấy: 52. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
+Nguồn: `blogminhquy/javis-store@5b43bc1`. Gói kết nối tìm thấy: 53. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
 
 ## Đã duyệt, có trong Civi Store (7)
 
@@ -12,7 +12,7 @@ Nguồn: `blogminhquy/javis-store@0f7c61f`. Gói kết nối tìm thấy: 52. Tr
 | `javis.google-tasks` | Google Tasks | 1.0.5 | không đổi |
 | `javis.google-workspace` | Google Workspace (Gmail, Lịch, Drive, Docs) | 1.0.4 | không đổi |
 | `javis.playwright` | Playwright | 1.0.3 | không đổi |
-| `javis.zalo` | Zalo mở rộng | 2.0.2 | không đổi |
+| `javis.zalo` | Zalo mở rộng | 2.0.3 | cập nhật 2.0.2 → 2.0.3 |
 
 ## Chờ duyệt (gói mới, Admin quyết) (2)
 
@@ -33,7 +33,7 @@ Nguồn: `blogminhquy/javis-store@0f7c61f`. Gói kết nối tìm thấy: 52. Tr
 | `javis.scrapling` | Scrapling | 1.0.0 | Thu thập VBQPPL từ trang chính thống được, nhưng có chế độ vượt Cloudflare, giả dạng trình duyệt. Cần Admin chốt danh sách trang được phép cào. |
 | `javis.slack` | Slack | 1.0.0 | Ít dùng trong cơ quan nhà nước; dữ liệu ra máy chủ nước ngoài. |
 
-## Loại (36)
+## Loại (37)
 
 | Mã gói | Tên | Bản | Ghi chú |
 |---|---|---|---|
@@ -45,6 +45,7 @@ Nguồn: `blogminhquy/javis-store@0f7c61f`. Gói kết nối tìm thấy: 52. Tr
 | `javis.gate` | Javis Gate | 2.2.5 | Cho AI bên ngoài đọc hội thoại của trợ lý: lộ dữ liệu công vụ. |
 | `javis.google-ads` | Google Ads | 1.0.2 | nhóm 'quang-cao': Quảng cáo, không thuộc công vụ. |
 | `javis.google-analytics` | Google Analytics (GA4) | 1.0.0 | nhóm 'marketing': Marketing, không thuộc công vụ. |
+| `javis.google-flow` | Google Flow | 1.0.0 | nhóm 'sang-tao': Công cụ sáng tạo nội dung thương mại. |
 | `javis.google-merchant-center` | Google Merchant Center | 1.0.0 | nhóm 'quang-cao': Quảng cáo, không thuộc công vụ. |
 | `javis.google-search-console` | Google Search Console | 1.0.4 | nhóm 'marketing': Marketing, không thuộc công vụ. |
 | `javis.google-tag-manager` | Google Tag Manager | 1.0.0 | nhóm 'marketing': Marketing, không thuộc công vụ. |
@@ -70,6 +71,6 @@ Nguồn: `blogminhquy/javis-store@0f7c61f`. Gói kết nối tìm thấy: 52. Tr
 | `javis.tts-dropship` | TTS Dropship (thitruongsi.com) | 1.1.2 | nhóm 'ban-hang': Bán hàng, không thuộc công vụ. |
 | `javis.webcake-landing` | Webcake Landing | 1.0.1 | nhóm 'marketing': Marketing, không thuộc công vụ. |
 | `javis.webcake-landing-web` | Webcake Landing (đăng nhập web) | 1.0.0 | nhóm 'marketing': Marketing, không thuộc công vụ. |
-| `javis.whatsapp` | WhatsApp cá nhân | 1.0.4 | Không dùng trong công vụ tại Việt Nam. |
+| `javis.whatsapp` | WhatsApp cá nhân | 1.1.2 | Không dùng trong công vụ tại Việt Nam. |
 | `javis.x-twitter` | X (Twitter) | 1.0.0 | nhóm 'mang-xa-hoi': Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan. |
 | `javis.zernio` | Zernio: Đăng bài và nhắn tin đa kênh | 1.2.1 | nhóm 'mang-xa-hoi': Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan. |
