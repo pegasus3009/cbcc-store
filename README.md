@@ -20,6 +20,14 @@ Job **Quét Javis Store** (`.github/workflows/quet-javis-store.yml`) chạy mỗ
 
 Gói chép về vẫn đi qua mọi rào của CBCC OS: gói có mã Python cài xong ở trạng thái tắt; tool gửi Zalo bị `cbcc-zalo-guard` chặn; tài liệu mật, nội bộ bị `cbcc-an-toan` chặn.
 
+## Thư viện Repo
+Danh sách repo GitHub chọn lọc để mở rộng CBCC OS và FINE AI. Cả hai cùng đọc `thu-vien-repo/index.json` (định dạng `civi-repo-library`): CBCC OS hiện nó ở tab **Thư viện Repo** của trang Civi Store, FINE AI ở trang admin.
+1. Admin duyệt repo trong `nguon/san-repo.json`, mục `duyet`: mỗi repo một nhóm, dự án dùng (`fine`, `cbcc`), ghi chú, và nếu là MCP server hoặc skill thì thêm `gan` (cách gắn).
+2. Job **Săn repo** (`.github/workflows/san-repo.yml`) chạy mỗi ngày lúc 02:47 giờ Việt Nam, khi Admin sửa luật, hoặc bấm tay: đọc thông tin, README và giấy phép của repo đã duyệt từ GitHub, chấm điểm 0-100 (giấy phép, độ mới, độ phổ biến, hợp bộ máy, tiếng Việt), viết `thu-vien-repo/`.
+3. Repo mới tìm được theo truy vấn của từng nhóm **không tự vào thư viện**: nằm ở mục "Chờ duyệt" của `bao-cao/san-repo.md`. Chỉ đề xuất repo có giấy phép mở trong `giay_phep_cho_phep`, đủ sao và còn được cập nhật.
+
+Mỗi repo trong thư viện có link GitHub, ZIP mã nguồn và lệnh `git clone`. Thứ được gắn từ thư viện luôn vào ở trạng thái tắt: MCP quyền chỉ đọc, skill nằm trong `skills/.disabled/`, người dùng tự bật khi đã tin.
+
 ## Cấu trúc
 ```
 packs/<id>/            nguồn của từng gói (javis-pack.yaml, skills/, agents/, workflows/)
@@ -28,6 +36,9 @@ index.json             chỉ mục CBCC OS đọc (định dạng javis-pack-ind
 tools/build.py         kiểm Hiến chương, đóng zip tất định, gộp gói kết nối chép về, viết lại index.json
 tools/quet_javis_store.py  quét Javis Store, lọc kết nối, chép gói đã duyệt
 nguon/loc-ket-noi.json Admin duyệt / loại gói kết nối tại đây
+nguon/san-repo.json    Admin duyệt repo cho Thư viện Repo, truy vấn săn repo mới
+tools/san_repo.py      đọc repo đã duyệt, chấm điểm, săn đề xuất mới, viết thu-vien-repo/
+thu-vien-repo/         Thư viện Repo (index.json + readme/), job Săn repo tự viết
 goc-javis/             bản chép gói kết nối từ Javis Store (mã nguồn, logo, index-ket-noi.json)
 bao-cao/               báo cáo lần quét gần nhất
 HIEN-CHUONG.md         luật bắt buộc cho mọi skill
