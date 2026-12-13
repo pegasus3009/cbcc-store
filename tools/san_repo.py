@@ -45,7 +45,62 @@ COPYLEFT = {"AGPL-3.0", "GPL-3.0", "GPL-2.0", "LGPL-2.1", "LGPL-3.0"}
 TS_LANGS = {"TypeScript", "JavaScript"}
 VN_GROUPS = {"vn", "zalo"}
 ATTACH_KINDS = {"mcp", "skill"}
-SAFE_ARG = re.compile(r"^[A-Za-z0-9@/._:=+-]{1,200}$")
+# Cùng luật với CBCC OS (server/repo_library.py: clean_launch, clean_env). Ở đây kiểm sớm để Admin biết ngay công
+# thức nào sẽ bị máy người dùng từ chối. Trước tên gói chỉ được vài tuỳ chọn biết trước: tuỳ chọn như --index-url,
+# --with, --registry hay đường git, URL, tên dạng tệp sẽ kéo về mã khác với gói ghi trên thẻ.
+SAFE_ARG = re.compile(r"^[A-Za-z0-9@/._:=+,\[\]-]{1,200}$")
+_NOT_FILE = r"(?!.*\.(whl|tgz|tar|tar\.gz|tar\.bz2|zip|egg)$)"
+PY_PKG = re.compile(r"^" + _NOT_FILE + r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}(\[[a-z0-9_-]{1,30}(,[a-z0-9_-]{1,30}){0,5}\])?"
+                    r"((==|@)[A-Za-z0-9._+-]{1,40})?$")
+NPM_PKG = re.compile(r"^" + _NOT_FILE + r"(@[a-z0-9][a-z0-9._-]{0,99}/)?[a-z0-9][a-z0-9._-]{0,99}(@[A-Za-z0-9._+-]{1,40})?$")
+EXE_NAME = re.compile(r"^" + _NOT_FILE + r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")
+UVX_OPTIONS = {"--torch-backend": re.compile(r"^(cpu|auto|cu[0-9]{2,3}|rocm[0-9.]{1,5})$"),
+               "--python": re.compile(r"^3\.[0-9]{1,2}$"), "--from": PY_PKG}
+ENV_VALUE = re.compile(r"^[A-Za-z0-9._-]{0,64}$")
+ENV_BLOCKED = ("PATH", "HOME", "SHELL", "ENV", "BASH_ENV", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+               "REQUESTS_CA_BUNDLE")
+ENV_BLOCKED_PREFIX = ("LD_", "DYLD_", "PYTHON", "NODE_", "NPM_", "UV_", "PIP_", "SSL_", "CURL_", "GIT_", "JAVIS_",
+                      "DOCKER_", "HF_", "OPENSSL_", "XDG_", "JAVA_", "TORCH_", "GCONV", "MALLOC_", "GLIBC_")
+ENV_BLOCKED_PART = ("PRELOAD", "OPTIONS", "_PROXY")
+
+
+def launch_ok(cmd, args) -> bool:
+    if not isinstance(args, list) or not 1 <= len(args) <= 20 or not all(isinstance(x, str) for x in args):
+        return False
+    i = 0
+    if cmd == "npx":
+        while i < len(args) and args[i] in ("-y", "--yes"):
+            i += 1
+        if i >= len(args) or not NPM_PKG.match(args[i]):
+            return False
+    elif cmd == "uvx":
+        has_from = False
+        while i < len(args) and args[i].startswith("-"):
+            check = UVX_OPTIONS.get(args[i])
+            if not check or i + 1 >= len(args) or not check.match(args[i + 1]):
+                return False
+            has_from = has_from or args[i] == "--from"
+            i += 2
+        if i >= len(args) or not (EXE_NAME if has_from else PY_PKG).match(args[i]):
+            return False
+    else:
+        return False
+    return all(SAFE_ARG.match(x) for x in args[i + 1:])
+
+
+def env_ok(env, name: str) -> bool:
+    if env is None:
+        return True
+    if not isinstance(env, dict) or len(env) > 10:
+        return False
+    prefix = re.sub(r"[^A-Z0-9]", "_", name.upper()) + "_"
+    for k, v in env.items():
+        if not (isinstance(k, str) and re.match(r"^[A-Z0-9_]{1,64}$", k) and k.startswith(prefix)
+                and isinstance(v, str) and ENV_VALUE.match(v)):
+            return False
+        if k in ENV_BLOCKED or k.startswith(ENV_BLOCKED_PREFIX) or any(x in k for x in ENV_BLOCKED_PART):
+            return False
+    return True
 
 
 # ---------------------------------------------------------------- GitHub
@@ -144,10 +199,15 @@ def validate_attach(attach) -> tuple[dict | None, str]:
         out = {"kieu": "mcp", "ten": name}
         cmd, args = attach.get("lenh"), attach.get("doi_so") or []
         if cmd:
-            if cmd not in ("npx", "uvx", "docker") or not isinstance(args, list) or not all(
-                    isinstance(a, str) and SAFE_ARG.match(a) for a in args):
-                return None, "gan mcp: lenh phải là npx, uvx hoặc docker; doi_so chỉ gồm ký tự an toàn"
+            if not launch_ok(cmd, args):
+                return None, ("gan mcp: lenh là npx (chỉ -y trước tên gói) hoặc uvx (chỉ --from, --python, "
+                              "--torch-backend trước tên gói); không git, URL, tệp hay --with, --index-url")
+            if not env_ok(attach.get("env"), name):
+                return None, (f"gan mcp: env chỉ gồm cài đặt riêng của gói, tên bắt đầu bằng "
+                              f"{re.sub(r'[^A-Z0-9]', '_', name.upper())}_, giá trị chữ số . _ -")
             out.update(lenh=cmd, doi_so=args)
+            if attach.get("env"):
+                out["env"] = dict(attach["env"])
         url = str(attach.get("url") or "")
         if url:
             p = urllib.parse.urlparse(url)

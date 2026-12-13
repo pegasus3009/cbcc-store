@@ -1,0 +1,27 @@
+name: Kiểm tra
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["tools/**", "tests/**", "mcp/**", "packs/**", "nguon/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Thư viện
+        run: python3 -m pip install --quiet pyyaml "mcp>=1.10,<2" underthesea
+      - name: Bộ săn repo
+        run: python3 tests/test_san_repo.py
+      - name: Máy chủ MCP cbcc-cong-cu
+        run: python3 tests/test_cong_cu.py
+      - name: Đóng gói Civi Store
+        run: python3 tools/build.py
