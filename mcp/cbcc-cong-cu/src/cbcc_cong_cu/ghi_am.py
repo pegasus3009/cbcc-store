@@ -69,10 +69,12 @@ def run_job(params: dict, progress) -> dict:
     with open(txt_path, "w", encoding="utf-8") as txt, open(srt_path, "w", encoding="utf-8") as srt:
         txt.write(f"# Bản chép lời tự động: {src.name}\n# Mô hình {params['model']}, thời lượng "
                   f"{_stamp(total)}. Máy chép, CẦN NGƯỜI NGHE LẠI các đoạn quan trọng.\n\n")
-        for i, seg in enumerate(segments, 1):
+        i = 0
+        for seg in segments:
             line = seg.text.strip()
             if not line:
                 continue
+            i += 1
             txt.write(f"[{_stamp(seg.start)}] {line}\n")
             srt.write(f"{i}\n{_stamp(seg.start, True)} --> {_stamp(seg.end, True)}\n{line}\n\n")
             progress(min(99, seg.end * 100 / total), f"Đã chép tới {_stamp(seg.end)} / {_stamp(total)}")

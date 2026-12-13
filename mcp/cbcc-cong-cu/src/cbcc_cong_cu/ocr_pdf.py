@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import shutil
+from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
@@ -46,18 +47,28 @@ def xem_viec(ma_viec: str) -> dict:
 
 
 def run_job(params: dict, progress) -> dict:
+    import shutil
+    import tempfile
+
     import ocrmypdf
 
     src = paths.input_file(params["src"], INPUT)
-    pdf = paths.free_output(src, "ocr.pdf")
-    txt = paths.free_output(src, "ocr.txt")
     progress(5, "Đang nhận dạng chữ")
     kw = {}
     if src.suffix.lower() != ".pdf":
         kw["image_dpi"] = 300
-    ocrmypdf.ocr(str(src), str(pdf), language=params["lang"].split("+"), skip_text=True, rotate_pages=True,
-                 deskew=True, sidecar=str(txt), jobs=max(1, min(2, (os.cpu_count() or 2) - 1)), progress_bar=False,
-                 **kw)
+    # OCRmyPDF ghi ra thư mục tạm riêng; chỉ khi xong mới chép vào chỗ đã giữ cạnh tệp gốc.
+    with tempfile.TemporaryDirectory(prefix="cbcc-ocr-") as tmp:
+        t_pdf, t_txt = Path(tmp) / "out.pdf", Path(tmp) / "out.txt"
+        rc = ocrmypdf.ocr(str(src), str(t_pdf), language=params["lang"].split("+"), skip_text=True,
+                          rotate_pages=True, deskew=True, sidecar=str(t_txt),
+                          jobs=max(1, min(2, (os.cpu_count() or 2) - 1)), progress_bar=False, **kw)
+        if rc != ocrmypdf.ExitCode.ok or not t_pdf.is_file():
+            raise RuntimeError(f"OCRmyPDF dừng với mã {getattr(rc, 'name', rc)}")
+        pdf = paths.free_output(src, "ocr.pdf")
+        txt = paths.free_output(src, "ocr.txt")
+        shutil.copyfile(t_pdf, pdf)
+        shutil.copyfile(t_txt, txt)
     return {"pdf": str(pdf), "text": str(txt)}
 
 

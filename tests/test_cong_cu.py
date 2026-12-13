@@ -70,9 +70,26 @@ check("tệp srt đúng dạng", "00:00:04,200 --> 01:02:05,500" in srt, srt)
 check("mô hình lạ bị từ chối", not ghi_am.bat_dau_chep_loi("hop.mp3", "huge-evil")["ok"])
 st = jobs.base() / r["job"] / "status.json"
 d = json.loads(st.read_text())
-d.update(state="running", pid=999999)
+d.update(state="running", beat=time.time() - 600, updated=time.time() - 600)
 st.write_text(json.dumps(d))
-check("việc chết giữa chừng báo lỗi", ghi_am.xem_viec(r["job"])["state"] == "error")
+check("việc mất nhịp báo lỗi", ghi_am.xem_viec(r["job"])["state"] == "error")
+check("việc mất nhịp không chặn việc mới", jobs.running("ghi-am") is None)
+d.update(state="running", beat=time.time())
+st.write_text(json.dumps(d))
+check("việc còn nhịp chặn việc mới cùng loại", not ghi_am.bat_dau_chep_loi("hop.mp3", "tiny")["ok"])
+d.update(state="done")
+st.write_text(json.dumps(d))
+link = work / "root" / "hop.x.txt"
+link.symlink_to(work / "ngoai-moi.txt")
+check("không ghi qua liên kết hỏng", paths.free_output(work / "root" / "hop.mp3", "x.txt").name == "hop.2.x.txt"
+      and not (work / "ngoai-moi.txt").exists())
+os.environ["CBCC_CONG_CU_ROOTS"] = str(work / "khong-co")
+try:
+    paths.roots()
+    check("khai sai thư mục cho phép thì báo lỗi", False)
+except ValueError:
+    check("khai sai thư mục cho phép thì báo lỗi", True)
+os.environ["CBCC_CONG_CU_ROOTS"] = str(work / "root")
 
 # ---- tiếng Việt (chỉ khi máy có underthesea)
 try:

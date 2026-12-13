@@ -9,8 +9,14 @@ DEFAULT_ROOTS = ("/brains", "/data/vault", "/data/brain")
 
 def roots() -> list[Path]:
     raw = os.environ.get("CBCC_CONG_CU_ROOTS", "")
-    items = [p for p in raw.split(os.pathsep) if p.strip()] or list(DEFAULT_ROOTS)
-    found = [Path(p).resolve() for p in items if Path(p).is_dir()]
+    items = [p for p in raw.split(os.pathsep) if p.strip()]
+    if items:
+        found = [Path(p).resolve() for p in items if Path(p).is_dir()]
+        if not found:
+            # Khai sai thì báo, không lặng lẽ mở rộng ra cả thư mục nhà.
+            raise ValueError("CBCC_CONG_CU_ROOTS không trỏ tới thư mục nào có thật: " + raw)
+        return found
+    found = [Path(p).resolve() for p in DEFAULT_ROOTS if Path(p).is_dir()]
     # Ngoài Docker (máy Windows, máy cá nhân) thì không có các thư mục trên: dùng thư mục nhà.
     return found or [Path.home().resolve()]
 
@@ -33,10 +39,16 @@ def input_file(path: str, exts: tuple[str, ...]) -> Path:
 
 
 def free_output(src: Path, suffix: str) -> Path:
-    """`<tên>.<suffix>` cạnh tệp gốc; đã có thì thêm số, không ghi đè."""
-    out = src.with_name(f"{src.stem}.{suffix}")
-    n = 2
-    while out.exists():
-        out = src.with_name(f"{src.stem}.{n}.{suffix}")
-        n += 1
-    return out
+    """GIỮ CHỖ `<tên>.<suffix>` cạnh tệp gốc: tạo tệp rỗng bằng O_EXCL (không đi theo liên kết, không ghi đè), đã có
+    thì thêm số. Trả đường dẫn tệp đã tạo; người gọi ghi vào bằng mode "w" lên chính tệp thường này."""
+    flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0)
+    for n in range(1, 1000):
+        out = src.with_name(f"{src.stem}.{suffix}" if n == 1 else f"{src.stem}.{n}.{suffix}")
+        if os.path.lexists(out):
+            continue
+        try:
+            os.close(os.open(out, flags, 0o644))
+            return out
+        except FileExistsError:
+            continue
+    raise ValueError("Quá nhiều bản kết quả cạnh tệp gốc; dọn bớt rồi chạy lại.")
