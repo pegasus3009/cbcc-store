@@ -24,4 +24,4 @@ jobs:
       - name: Máy chủ MCP cbcc-cong-cu
         run: python3 tests/test_cong_cu.py
       - name: Đóng gói Civi Store
-        run: python3 tools/build.py
+        run: python3 tools/build.py --check
