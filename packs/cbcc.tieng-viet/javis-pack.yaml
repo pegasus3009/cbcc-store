@@ -1,0 +1,19 @@
+format: javis-pack
+spec: 1
+id: cbcc.tieng-viet
+version: 0.1.0
+name:
+  vi: "Xử lý tiếng Việt"
+  en: "Vietnamese text tools"
+description:
+  vi: "Rà dự thảo bằng underthesea chạy trên máy: thống nhất cách bỏ dấu và mã chữ, tìm câu quá dài, liệt kê tên người, cơ quan, địa danh để soát viết thống nhất. Chỉ đọc, không tự sửa nội dung."
+  en: "Review drafts with underthesea on the machine: consistent tone marks and Unicode, overlong sentences, names of people, agencies and places to check for consistency. Read-only."
+author:
+  name: "Admin CBCC OS"
+license: MIT
+homepage: "https://github.com/pegasus3009/cbcc-store"
+compat:
+  app: ">=0.646.0"
+provides:
+  connectors: [connectors/tieng-viet.json]
+  skills: [dv-ra-soat-tieng-viet]

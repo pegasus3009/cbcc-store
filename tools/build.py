@@ -28,6 +28,11 @@ SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 MO_TA_TOI_DA = 150          # router skill của Javis cắt mô tả ở đúng 150 ký tự
 NGAY_ZIP = (2026, 1, 1, 0, 0, 0)
 LOAI_THU_MUC = {"skills": "skill", "agents": "agent", "workflows": "workflow"}
+# Kết nối (MCP) trong gói của Civi Store: chỉ chạy bằng npx hoặc uvx, gói lấy từ kho chính thức hoặc từ chính repo này
+# GHIM THEO COMMIT (máy chủ trong mcp/). Không nhánh, không thẻ: bản đã duyệt mới là bản chạy trên máy người dùng.
+CONNECTOR_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
+TU_REPO_NAY = re.compile(r"^[a-z0-9-]+\[[a-z0-9,-]+\] @ git\+https://github\.com/pegasus3009/cbcc-store@[0-9a-f]{40}"
+                         r"#subdirectory=mcp/[a-z0-9-]+$")
 
 
 def frontmatter(text: str) -> dict:
@@ -101,6 +106,44 @@ def kiem_agent(p: Path, loi: list) -> None:
         loi.append(f"{ten}: có gạch dài (em dash)")
 
 
+def kiem_connector(goi: Path, rel: str, loi: list) -> dict | None:
+    ten = f"{goi.name}/{rel}"
+    p = (goi / rel).resolve()
+    if goi.resolve() not in p.parents or not p.is_file() or p.suffix != ".json":
+        loi.append(f"{ten}: không thấy tệp kết nối .json trong gói")
+        return None
+    try:
+        c = json.loads(p.read_text(encoding="utf-8"))
+    except ValueError as e:
+        loi.append(f"{ten}: JSON hỏng ({e})")
+        return None
+    if not CONNECTOR_ID.match(str(c.get("id") or "")):
+        loi.append(f"{ten}: id kết nối viết thường, chữ số, gạch ngang")
+    for k in ("name", "description", "risk"):
+        if not c.get(k):
+            loi.append(f"{ten}: thiếu {k}")
+    if len(str(c.get("description") or "")) > 300:
+        loi.append(f"{ten}: description dài quá 300 ký tự")
+    if c.get("transport") == "stdio":
+        sys.path.insert(0, str(GOC / "tools"))
+        import san_repo
+        args = list(c.get("args") or [])
+        # Nguồn từ chính repo này thay bằng một tên gói giả để dùng chung luật kiểm với thư viện repo.
+        thay = ["cbcc-cong-cu-pinned" if (i > 0 and args[i - 1] == "--from" and TU_REPO_NAY.match(a)) else a
+                for i, a in enumerate(args)]
+        if any("__COMMIT__" in a for a in args):
+            loi.append(f"{ten}: còn chỗ giữ __COMMIT__, chưa ghim commit")
+        elif not san_repo.launch_ok(c.get("command"), thay):
+            loi.append(f"{ten}: lệnh chạy không hợp lệ (npx/uvx, chỉ tuỳ chọn biết trước, nguồn repo này phải ghim commit)")
+        if not san_repo.env_ok(c.get("env"), str(c.get("id") or "x").removeprefix("cbcc-")):
+            loi.append(f"{ten}: env chỉ gồm cài đặt riêng của gói")
+    elif c.get("transport") not in ("http", "sse"):
+        loi.append(f"{ten}: transport phải là stdio, http hoặc sse")
+    if not isinstance(c.get("tool_meta"), dict):
+        loi.append(f"{ten}: thiếu tool_meta (công cụ đọc, ghi) để CBCC OS chặn đúng mức quyền")
+    return c
+
+
 def kiem_goi(goi: Path, loi: list) -> dict | None:
     mf = goi / "javis-pack.yaml"
     if not mf.is_file():
@@ -123,6 +166,12 @@ def kiem_goi(goi: Path, loi: list) -> dict | None:
                     if (p.is_dir() if thu_muc == "skills" else p.suffix == ".md")}
         if khai != thuc:
             loi.append(f"{goi.name}: provides.{thu_muc} {sorted(khai)} khác thực tế {sorted(thuc)}")
+    khai_kn = list(cung_cap.get("connectors") or [])
+    thuc_kn = sorted(f"connectors/{p.name}" for p in (goi / "connectors").glob("*.json")) \
+        if (goi / "connectors").is_dir() else []
+    if sorted(khai_kn) != thuc_kn:
+        loi.append(f"{goi.name}: provides.connectors {sorted(khai_kn)} khác thực tế {thuc_kn}")
+    m["_connectors"] = [c for c in (kiem_connector(goi, rel, loi) for rel in khai_kn) if c]
     for s in sorted((goi / "skills").iterdir()) if (goi / "skills").is_dir() else []:
         if s.is_dir():
             kiem_skill(s, loi)
@@ -150,7 +199,10 @@ def noi_dung_zip(du_lieu: bytes) -> dict:
 
 def muc_chi_muc(m: dict, ten_zip: str, du_lieu: bytes) -> dict:
     loai = [LOAI_THU_MUC[k] for k in LOAI_THU_MUC if (m.get("provides") or {}).get(k)]
-    return {
+    kn = m.get("_connectors") or []
+    if kn:
+        loai.append("connector")
+    ra = {
         "id": m["id"],
         "kind": loai[0] if len(loai) == 1 else "bundle",
         "name": m.get("name"),
@@ -159,13 +211,17 @@ def muc_chi_muc(m: dict, ten_zip: str, du_lieu: bytes) -> dict:
         "author": m.get("author") or {"name": "Admin CBCC OS"},
         "category": "cong-vu",
         "category_label": {"vi": "Công vụ", "en": "Public service"},
-        "tier": "data",
+        # Gói chạy lệnh trên máy (kết nối stdio) là gói mã: CBCC OS hỏi xác nhận trước khi cài.
+        "tier": "code" if any(c.get("transport") == "stdio" for c in kn) else "data",
         "verified": True,
         "updated": date.today().isoformat(),
         "homepage": m.get("homepage") or "https://github.com/pegasus3009/cbcc-store",
         "download": {"url": RAW + "dist/" + ten_zip, "sha256": hashlib.sha256(du_lieu).hexdigest(),
                      "size": len(du_lieu)},
     }
+    if kn:
+        ra["provides"] = {"connectors": [c["id"] for c in kn]}
+    return ra
 
 
 def goi_chep_ve(id_cua_minh: set) -> tuple[list, list]:

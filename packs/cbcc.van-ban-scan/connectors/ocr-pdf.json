@@ -1,0 +1,41 @@
+{
+  "id": "cbcc-ocr-pdf",
+  "name": "OCR PDF scan (OCRmyPDF)",
+  "category": "Văn phòng",
+  "description": "Thêm lớp chữ cho PDF scan và ảnh chụp văn bản bằng OCRmyPDF, Tesseract tiếng Việt: ra bản PDF tìm kiếm được và tệp chữ, đặt cạnh tệp gốc. Nhẹ, chạy trên máy.",
+  "status": "beta",
+  "transport": "stdio",
+  "command": "uvx",
+  "args": [
+    "--from",
+    "cbcc-cong-cu[ocr] @ git+https://github.com/pegasus3009/cbcc-store@__COMMIT__#subdirectory=mcp/cbcc-cong-cu",
+    "cbcc-ocr-pdf"
+  ],
+  "auth": {
+    "type": "none",
+    "fields": [],
+    "guide": "Kết nối chạy ngay trên máy CBCC OS, không cần tài khoản hay API key, không gửi tệp ra ngoài. Lần đầu bật, máy tải thư viện về (vài phút), những lần sau dùng lại bản đã tải.",
+    "guide_url": "https://github.com/pegasus3009/cbcc-store/tree/main/mcp/cbcc-cong-cu",
+    "steps": [
+      {
+        "text": "Cần CBCC OS bản có sẵn Tesseract tiếng Việt và Ghostscript (từ bản phát hành tháng 12/2026). Bản cũ thì công cụ báo thiếu và chỉ đường."
+      },
+      {
+        "text": "Bấm Kết nối, rồi bật kết nối. Lần đầu dùng mất vài phút để tải OCRmyPDF."
+      },
+      {
+        "text": "Mỗi lần OCR chạy nền; Civi báo mã việc rồi xem kết quả sau. Khoảng 1 phút cho 5 trang trên máy 2 CPU."
+      }
+    ]
+  },
+  "tool_meta": {
+    "read": [
+      "xem_viec"
+    ],
+    "write": [
+      "bat_dau_ocr"
+    ]
+  },
+  "default_perm": "safe",
+  "risk": "Mức Ghi nháp (mặc định) cho phép tạo tệp mới `<tên>.ocr.pdf`, `<tên>.ocr.txt` cạnh tệp gốc trong bộ não; không sửa, không ghi đè, không xoá tệp nào. Chỉ đọc tệp trong thư mục bộ não."
+}
