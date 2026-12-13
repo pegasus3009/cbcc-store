@@ -272,7 +272,24 @@
     "cbcc",
     "fine"
    ],
-   "ghi_chu": "Đề xuất ban đầu. Đọc PDF, DOCX, ảnh scan thành Markdown có bảng: hợp cho văn bản đến và hồ sơ."
+   "ghi_chu": "Đọc PDF, DOCX, ảnh scan thành Markdown có bảng: hợp cho văn bản đến và hồ sơ. Gắn MCP chạy docling ngay trên máy (bản CPU): lần đầu tải chừng 1 GB thư viện và mô hình (torch bản CPU lấy từ download.pytorch.org), mỗi trang scan mất vài giây đến vài chục giây trên máy 2 CPU; tài liệu dài nên tách nhỏ vì mỗi lần gọi công cụ chỉ chờ 2 phút.",
+   "gan": {
+    "kieu": "mcp",
+    "ten": "docling",
+    "lenh": "uvx",
+    "doi_so": [
+     "--torch-backend",
+     "cpu",
+     "--from",
+     "docling-mcp[local]==3.5.1",
+     "docling-mcp-server",
+     "--transport",
+     "stdio"
+    ],
+    "env": {
+     "DOCLING_MCP_CONVERSION_MODE": "local"
+    }
+   }
   },
   "PaddlePaddle/PaddleOCR": {
    "nhom": "ocr",

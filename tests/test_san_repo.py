@@ -81,6 +81,15 @@ check("gắn skill có '..' bị bỏ", by["f/skill"]["gan"] is None)
 check("gắn MCP từ xa https được giữ", san.validate_attach({"kieu": "mcp", "ten": "r", "url": "https://x.dev/mcp"})[0] == {"kieu": "mcp", "ten": "r", "url": "https://x.dev/mcp"})
 check("gắn MCP url http hoặc kèm tài khoản bị bỏ", san.validate_attach({"kieu": "mcp", "ten": "r", "url": "http://x.dev"})[0] is None
       and san.validate_attach({"kieu": "mcp", "ten": "r", "url": "https://u:p@x.dev"})[0] is None)
+docling = {"kieu": "mcp", "ten": "docling", "lenh": "uvx", "env": {"DOCLING_MCP_CONVERSION_MODE": "local"},
+           "doi_so": ["--torch-backend", "cpu", "--from", "docling-mcp[local]", "docling-mcp-server", "--transport", "stdio"]}
+check("gắn MCP Python có extras và env được giữ", san.validate_attach(docling)[0] == docling)
+for bad in (["--index-url", "https://x", "p"], ["--with", "x", "p"], ["--from", "git+https://x/y", "p"], ["x.whl"]):
+    check(f"uvx tuỳ chọn nguy hiểm bị bỏ: {bad}", san.validate_attach({"kieu": "mcp", "ten": "r", "lenh": "uvx", "doi_so": bad})[0] is None)
+check("npx --registry và docker bị bỏ", san.validate_attach({"kieu": "mcp", "ten": "r", "lenh": "npx", "doi_so": ["--registry=x", "p"]})[0] is None
+      and san.validate_attach({"kieu": "mcp", "ten": "r", "lenh": "docker", "doi_so": ["run", "x"]})[0] is None)
+check("env ngoài tiền tố gói bị bỏ", san.validate_attach({**docling, "env": {"HF_ENDPOINT": "x"}})[0] is None
+      and san.validate_attach({**docling, "env": {"DOCLING_X": "https://evil"}})[0] is None)
 check("gắn MCP thiếu cả lenh lẫn url bị bỏ", san.validate_attach({"kieu": "mcp", "ten": "r"})[0] is None)
 check("lưu trữ + chưa rõ giấy phép có cảnh báo", len(by["f/skill"]["canh_bao"]) == 2)
 

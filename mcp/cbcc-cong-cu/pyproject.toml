@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cbcc-cong-cu"
+version = "0.1.0"
+description = "Máy chủ MCP nhỏ cho CBCC OS: chép lời ghi âm (faster-whisper), OCR PDF scan (OCRmyPDF), xử lý tiếng Việt (underthesea)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.10,<2"]
+
+[project.optional-dependencies]
+ghi-am = ["faster-whisper>=1.2,<2"]
+ocr = ["ocrmypdf>=17,<18"]
+tieng-viet = ["underthesea>=9.5,<10"]
+
+[project.scripts]
+cbcc-ghi-am = "cbcc_cong_cu.ghi_am:main"
+cbcc-ocr-pdf = "cbcc_cong_cu.ocr_pdf:main"
+cbcc-tieng-viet = "cbcc_cong_cu.tieng_viet:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cbcc_cong_cu"]
