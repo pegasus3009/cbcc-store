@@ -1,0 +1,19 @@
+format: javis-pack
+spec: 1
+id: cbcc.bien-ban-hop
+version: 0.1.0
+name:
+  vi: "Biên bản cuộc họp"
+  en: "Meeting minutes"
+description:
+  vi: "Chép lời ghi âm, video cuộc họp bằng Whisper chạy ngay trên máy (âm thanh không gửi ra ngoài), rồi soạn dự thảo biên bản: thành phần, ý kiến, kết luận, phân công, hạn, kèm Phiếu tự kiểm tra."
+  en: "Transcribe meeting recordings with Whisper on the machine itself (audio never leaves it), then draft the minutes: attendees, opinions, conclusions, assignments, deadlines, with a self-check sheet."
+author:
+  name: "Admin CBCC OS"
+license: MIT
+homepage: "https://github.com/pegasus3009/cbcc-store"
+compat:
+  app: ">=0.646.0"
+provides:
+  connectors: [connectors/ghi-am.json]
+  skills: [dv-bien-ban-hop]

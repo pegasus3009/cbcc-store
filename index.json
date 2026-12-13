@@ -1,12 +1,47 @@
 {
   "format": "javis-pack-index",
   "format_version": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "store": {
     "name": "Civi Store",
     "url": "https://github.com/pegasus3009/cbcc-store"
   },
   "packs": [
+    {
+      "id": "cbcc.bien-ban-hop",
+      "kind": "bundle",
+      "name": {
+        "vi": "Biên bản cuộc họp",
+        "en": "Meeting minutes"
+      },
+      "description": {
+        "vi": "Chép lời ghi âm, video cuộc họp bằng Whisper chạy ngay trên máy (âm thanh không gửi ra ngoài), rồi soạn dự thảo biên bản: thành phần, ý kiến, kết luận, phân công, hạn, kèm Phiếu tự kiểm tra.",
+        "en": "Transcribe meeting recordings with Whisper on the machine itself (audio never leaves it), then draft the minutes: attendees, opinions, conclusions, assignments, deadlines, with a self-check sheet."
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "Admin CBCC OS"
+      },
+      "category": "cong-vu",
+      "category_label": {
+        "vi": "Công vụ",
+        "en": "Public service"
+      },
+      "tier": "code",
+      "verified": true,
+      "updated": "2026-12-13",
+      "homepage": "https://github.com/pegasus3009/cbcc-store",
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.bien-ban-hop-0.1.0.zip",
+        "sha256": "08382f2a7cc3a27e486d3e055ebe9090ffaf2003432c2432da5fcc0b92a6ff5a",
+        "size": 5660
+      },
+      "provides": {
+        "connectors": [
+          "cbcc-ghi-am"
+        ]
+      }
+    },
     {
       "id": "cbcc.co-ban",
       "kind": "bundle",
@@ -38,6 +73,41 @@
       }
     },
     {
+      "id": "cbcc.tieng-viet",
+      "kind": "bundle",
+      "name": {
+        "vi": "Xử lý tiếng Việt",
+        "en": "Vietnamese text tools"
+      },
+      "description": {
+        "vi": "Rà dự thảo bằng underthesea chạy trên máy: thống nhất cách bỏ dấu và mã chữ, tìm câu quá dài, liệt kê tên người, cơ quan, địa danh để soát viết thống nhất. Chỉ đọc, không tự sửa nội dung.",
+        "en": "Review drafts with underthesea on the machine: consistent tone marks and Unicode, overlong sentences, names of people, agencies and places to check for consistency. Read-only."
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "Admin CBCC OS"
+      },
+      "category": "cong-vu",
+      "category_label": {
+        "vi": "Công vụ",
+        "en": "Public service"
+      },
+      "tier": "code",
+      "verified": true,
+      "updated": "2026-12-13",
+      "homepage": "https://github.com/pegasus3009/cbcc-store",
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.tieng-viet-0.1.0.zip",
+        "sha256": "a2ca14559b9c248ebe2fa3656e3da90888b9c91e5ba9720716db83b5598ef32b",
+        "size": 4737
+      },
+      "provides": {
+        "connectors": [
+          "cbcc-tieng-viet"
+        ]
+      }
+    },
+    {
       "id": "cbcc.vai-tro",
       "kind": "agent",
       "name": {
@@ -65,6 +135,42 @@
         "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.vai-tro-0.1.0.zip",
         "sha256": "4199fb2905da086376e48431100158c791a7c45829df1421af4c589f130554b0",
         "size": 71670
+      }
+    },
+    {
+      "id": "cbcc.van-ban-scan",
+      "kind": "bundle",
+      "name": {
+        "vi": "Đọc văn bản scan",
+        "en": "Scanned documents"
+      },
+      "description": {
+        "vi": "OCR văn bản đến dạng scan, ảnh chụp ngay trên máy: OCRmyPDF (Tesseract tiếng Việt) tạo PDF tìm kiếm được, Docling (tuỳ chọn, nặng) giữ bảng biểu. Kèm skill đọc văn bản scan rồi chuyển sang tiếp nhận văn bản đến.",
+        "en": "On-machine OCR for scanned or photographed incoming documents: OCRmyPDF (Vietnamese Tesseract) makes searchable PDFs, Docling (optional, heavy) keeps tables. Includes a skill that hands off to incoming-document intake."
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "Admin CBCC OS"
+      },
+      "category": "cong-vu",
+      "category_label": {
+        "vi": "Công vụ",
+        "en": "Public service"
+      },
+      "tier": "code",
+      "verified": true,
+      "updated": "2026-12-13",
+      "homepage": "https://github.com/pegasus3009/cbcc-store",
+      "download": {
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.van-ban-scan-0.1.0.zip",
+        "sha256": "f24572f0b53ffc1c90942d5f072c855c1f31cc226f9ca19b8e50e454228bb172",
+        "size": 6590
+      },
+      "provides": {
+        "connectors": [
+          "cbcc-ocr-pdf",
+          "cbcc-docling"
+        ]
       }
     },
     {
