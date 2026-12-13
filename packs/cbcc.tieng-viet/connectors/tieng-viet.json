@@ -1,0 +1,36 @@
+{
+  "id": "cbcc-tieng-viet",
+  "name": "Xử lý tiếng Việt (underthesea)",
+  "category": "Văn phòng",
+  "description": "Chuẩn hoá cách bỏ dấu, tách câu, tách từ, tìm tên người, cơ quan, địa danh trong văn bản tiếng Việt bằng underthesea chạy trên máy. Nhanh, chỉ đọc.",
+  "status": "beta",
+  "transport": "stdio",
+  "command": "uvx",
+  "args": [
+    "--from",
+    "cbcc-cong-cu[tieng-viet] @ git+https://github.com/pegasus3009/cbcc-store@7609d9aa61e24a7def26eb457179bc21e16a0f86#subdirectory=mcp/cbcc-cong-cu",
+    "cbcc-tieng-viet"
+  ],
+  "auth": {
+    "type": "none",
+    "fields": [],
+    "guide": "Kết nối chạy ngay trên máy CBCC OS, không cần tài khoản hay API key, không gửi tệp ra ngoài. Lần đầu bật, máy tải thư viện về (vài phút), những lần sau dùng lại bản đã tải.",
+    "guide_url": "https://github.com/pegasus3009/cbcc-store/tree/main/mcp/cbcc-cong-cu",
+    "steps": [
+      {
+        "text": "Bấm Kết nối, rồi bật kết nối. Lần đầu mất khoảng 1 phút để tải underthesea."
+      }
+    ]
+  },
+  "tool_meta": {
+    "read": [
+      "chuan_hoa_dau",
+      "tach_cau",
+      "tach_tu",
+      "tim_ten_rieng"
+    ],
+    "write": []
+  },
+  "default_perm": "readonly",
+  "risk": "Chỉ đọc văn bản Civi đưa vào rồi trả kết quả; không đọc tệp, không ghi gì, không gửi ra ngoài."
+}

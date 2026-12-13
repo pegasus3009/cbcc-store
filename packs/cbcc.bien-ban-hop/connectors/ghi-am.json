@@ -1,0 +1,41 @@
+{
+  "id": "cbcc-ghi-am",
+  "name": "Chép lời ghi âm (Whisper trên máy)",
+  "category": "Văn phòng",
+  "description": "Chép lời ghi âm, video cuộc họp thành văn bản có mốc thời gian bằng faster-whisper chạy trên máy: âm thanh không gửi ra ngoài. Ra tệp .txt và .srt cạnh tệp gốc.",
+  "status": "beta",
+  "transport": "stdio",
+  "command": "uvx",
+  "args": [
+    "--from",
+    "cbcc-cong-cu[ghi-am] @ git+https://github.com/pegasus3009/cbcc-store@7609d9aa61e24a7def26eb457179bc21e16a0f86#subdirectory=mcp/cbcc-cong-cu",
+    "cbcc-ghi-am"
+  ],
+  "auth": {
+    "type": "none",
+    "fields": [],
+    "guide": "Kết nối chạy ngay trên máy CBCC OS, không cần tài khoản hay API key, không gửi tệp ra ngoài. Lần đầu bật, máy tải thư viện về (vài phút), những lần sau dùng lại bản đã tải.",
+    "guide_url": "https://github.com/pegasus3009/cbcc-store/tree/main/mcp/cbcc-cong-cu",
+    "steps": [
+      {
+        "text": "Bấm Kết nối, rồi bật kết nối. Lần đầu chép lời, máy tải mô hình (khoảng 500 MB với mô hình small)."
+      },
+      {
+        "text": "Thời gian: khoảng 1/3 đến 1 lần thời lượng ghi âm trên máy 2 CPU. Cuộc họp 1 giờ có thể mất 20 đến 60 phút."
+      },
+      {
+        "text": "Máy khoẻ hơn có thể chọn mô hình medium hoặc large-v3-turbo để nghe tiếng Việt tốt hơn."
+      }
+    ]
+  },
+  "tool_meta": {
+    "read": [
+      "xem_viec"
+    ],
+    "write": [
+      "bat_dau_chep_loi"
+    ]
+  },
+  "default_perm": "safe",
+  "risk": "Mức Ghi nháp (mặc định) cho phép tạo tệp `<tên>.chep-loi.txt`, `<tên>.chep-loi.srt` cạnh tệp ghi âm; không sửa, không ghi đè tệp nào. Chỉ đọc tệp trong thư mục bộ não. Chép lời tốn CPU: trong lúc chạy máy có thể chậm hơn."
+}
