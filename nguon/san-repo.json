@@ -1,0 +1,346 @@
+{
+ "_doc": "Luật săn repo GitHub cho Thư viện Repo (dùng chung CBCC OS và FINE AI). Admin sửa tệp này. 'nhom': nhóm nhu cầu, truy vấn tìm kiếm GitHub của nhóm và dự án nhóm phục vụ ('fine', 'cbcc' hoặc cả hai). 'duyet': repo đã duyệt vào thư viện; 'du_an' và 'ghi_chu' do Admin viết; 'gan' (tùy chọn) khai cách gắn repo thành công cụ: kieu 'mcp' (lenh + doi_so để CBCC OS chạy MCP server qua stdio, và/hoặc url https của MCP từ xa: FINE AI chỉ gắn được loại có url) hoặc kieu 'skill' (duong_dan tới thư mục có SKILL.md trong repo). 'loai': repo không bao giờ đề xuất, kèm lý do. Repo săn được mà chưa có trong 'duyet' hay 'loai' chỉ vào mục 'Chờ duyệt' của bao-cao/san-repo.md, không tự vào thư viện.",
+ "giay_phep_cho_phep": [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "MPL-2.0",
+  "0BSD",
+  "Unlicense"
+ ],
+ "nguong": {
+  "sao_toi_thieu": 50,
+  "cap_nhat_trong_ngay": 365,
+  "de_xuat_moi_nhom": 8
+ },
+ "nhom": {
+  "agent": {
+   "ten": "Khung agent, trợ lý AI",
+   "du_an": [
+    "fine"
+   ],
+   "truy_van": [
+    "topic:ai-agents language:TypeScript stars:>3000"
+   ]
+  },
+  "chat": {
+   "ten": "Giao diện chat AI",
+   "du_an": [
+    "fine"
+   ],
+   "truy_van": [
+    "topic:chatbot language:TypeScript stars:>1500"
+   ]
+  },
+  "mem": {
+   "ten": "Trí nhớ dài hạn",
+   "du_an": [
+    "fine"
+   ],
+   "truy_van": [
+    "llm memory layer agents stars:>1000"
+   ]
+  },
+  "mcp": {
+   "ten": "MCP, công cụ cho agent",
+   "du_an": [
+    "fine",
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:mcp-server stars:>3000"
+   ]
+  },
+  "zalo": {
+   "ten": "Zalo, nhắn tin, bot",
+   "du_an": [
+    "fine",
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:zalo stars:>10",
+    "zalo api stars:>30"
+   ]
+  },
+  "ui": {
+   "ten": "Giao diện admin React",
+   "du_an": [
+    "fine"
+   ],
+   "truy_van": [
+    "topic:shadcn-ui topic:dashboard stars:>1000"
+   ]
+  },
+  "eval": {
+   "ten": "Kiểm thử, giám sát LLM",
+   "du_an": [
+    "fine"
+   ],
+   "truy_van": [
+    "llm observability evaluation stars:>3000"
+   ]
+  },
+  "flow": {
+   "ten": "Tự động hoá quy trình",
+   "du_an": [
+    "fine",
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:workflow-automation stars:>5000"
+   ]
+  },
+  "rag": {
+   "ten": "Hỏi đáp tài liệu (RAG)",
+   "du_an": [
+    "fine",
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:rag stars:>8000"
+   ]
+  },
+  "vn": {
+   "ten": "Xử lý tiếng Việt",
+   "du_an": [
+    "cbcc",
+    "fine"
+   ],
+   "truy_van": [
+    "topic:vietnamese stars:>150",
+    "vietnamese nlp stars:>200"
+   ]
+  },
+  "ocr": {
+   "ten": "Đọc văn bản, OCR, PDF",
+   "du_an": [
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:ocr stars:>8000",
+    "topic:pdf-parser stars:>1500"
+   ]
+  },
+  "docgen": {
+   "ten": "Soạn, xuất docx/pdf",
+   "du_an": [
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:docx stars:>1500",
+    "topic:pdf-generation stars:>2000"
+   ]
+  },
+  "asr": {
+   "ten": "Ghi âm thành biên bản",
+   "du_an": [
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:whisper stars:>4000",
+    "topic:speaker-diarization stars:>1000"
+   ]
+  },
+  "form": {
+   "ten": "Biểu mẫu, kê khai, ký số",
+   "du_an": [
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:form-builder stars:>3000",
+    "topic:e-signature stars:>1000"
+   ]
+  },
+  "task": {
+   "ten": "Giao việc, KPI, tiến độ",
+   "du_an": [
+    "cbcc"
+   ],
+   "truy_van": [
+    "topic:project-management stars:>5000",
+    "topic:okr stars:>100"
+   ]
+  }
+ },
+ "duyet": {
+  "RFS-ADRENO/zca-js": {
+   "nhom": "zalo",
+   "du_an": [
+    "fine",
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. API Zalo cá nhân không chính thức cho JavaScript: tham khảo cách đọc tin, gửi ảnh. Rủi ro khoá tài khoản, chỉ dùng tài khoản phụ."
+  },
+  "KaiyoDev/zalo-bot-js": {
+   "nhom": "zalo",
+   "du_an": [
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. SDK TypeScript cho Zalo Bot API chính thức (polling, webhook)."
+  },
+  "satnaing/shadcn-admin": {
+   "nhom": "ui",
+   "du_an": [
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Mẫu trang admin shadcn + Vite, cùng bộ máy với FINE AI."
+  },
+  "kokonut-labs/kokonutui": {
+   "nhom": "ui",
+   "du_an": [
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Thành phần React cho giao diện chat và agent."
+  },
+  "mem0ai/mem0": {
+   "nhom": "mem",
+   "du_an": [
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Lớp trí nhớ dài hạn cho agent; tham khảo cách tách, gộp, quên ghi nhớ."
+  },
+  "langwatch/langwatch": {
+   "nhom": "eval",
+   "du_an": [
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Theo dõi và chấm điểm câu trả lời của agent."
+  },
+  "Mintplex-Labs/anything-llm": {
+   "nhom": "rag",
+   "du_an": [
+    "fine",
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Hỏi đáp trên kho tài liệu riêng, chạy nội bộ được."
+  },
+  "upstash/context7": {
+   "nhom": "mcp",
+   "du_an": [
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Tài liệu thư viện lập trình luôn mới cho agent. Dành cho Admin phát triển.",
+   "gan": {
+    "kieu": "mcp",
+    "ten": "context7",
+    "lenh": "npx",
+    "doi_so": [
+     "-y",
+     "@upstash/context7-mcp"
+    ],
+    "url": "https://mcp.context7.com/mcp"
+   }
+  },
+  "microsoft/playwright-mcp": {
+   "nhom": "mcp",
+   "du_an": [
+    "fine",
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Trình duyệt tự động qua MCP. CBCC OS đã có gói javis.playwright trong Civi Store; gắn thẳng từ đây chỉ khi cần bản mới nhất.",
+   "gan": {
+    "kieu": "mcp",
+    "ten": "playwright",
+    "lenh": "npx",
+    "doi_so": [
+     "-y",
+     "@playwright/mcp@latest"
+    ]
+   }
+  },
+  "ChromeDevTools/chrome-devtools-mcp": {
+   "nhom": "mcp",
+   "du_an": [
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Cho agent soi trang web qua Chrome DevTools: dò lỗi giao diện.",
+   "gan": {
+    "kieu": "mcp",
+    "ten": "chrome-devtools",
+    "lenh": "npx",
+    "doi_so": [
+     "-y",
+     "chrome-devtools-mcp@latest"
+    ]
+   }
+  },
+  "docling-project/docling": {
+   "nhom": "ocr",
+   "du_an": [
+    "cbcc",
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Đọc PDF, DOCX, ảnh scan thành Markdown có bảng: hợp cho văn bản đến và hồ sơ."
+  },
+  "PaddlePaddle/PaddleOCR": {
+   "nhom": "ocr",
+   "du_an": [
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. OCR mạnh, có tiếng Việt; chạy được trên máy chủ không GPU."
+  },
+  "ocrmypdf/OCRmyPDF": {
+   "nhom": "ocr",
+   "du_an": [
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Thêm lớp chữ cho PDF scan để tìm kiếm và trích dẫn. Giấy phép MPL-2.0: sửa tệp của nó thì phải công khai tệp đó."
+  },
+  "undertheseanlp/underthesea": {
+   "nhom": "vn",
+   "du_an": [
+    "cbcc",
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Tách từ, gán nhãn, nhận diện thực thể tiếng Việt."
+  },
+  "pnnbao97/VieNeu-TTS": {
+   "nhom": "vn",
+   "du_an": [
+    "fine",
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Đọc tiếng Việt chạy trên CPU, nhân bản giọng: cân nhắc kỹ khi dùng giọng người thật."
+  },
+  "SYSTRAN/faster-whisper": {
+   "nhom": "asr",
+   "du_an": [
+    "cbcc",
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Chuyển ghi âm cuộc họp thành chữ, nhanh trên CPU; nền cho biên bản họp."
+  },
+  "dolanmiu/docx": {
+   "nhom": "docgen",
+   "du_an": [
+    "cbcc",
+    "fine"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Sinh tệp .docx bằng TypeScript: xuất dự thảo đúng thể thức Nghị định 30."
+  },
+  "dream-num/univer": {
+   "nhom": "docgen",
+   "du_an": [
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Bộ soạn thảo văn bản, bảng tính nhúng vào web."
+  },
+  "surveyjs/survey-library": {
+   "nhom": "form",
+   "du_an": [
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Thư viện biểu mẫu JSON cho phiếu kê khai, khảo sát. Lõi MIT; trình tạo biểu mẫu của họ là bản thương mại riêng."
+  },
+  "usekaneo/kaneo": {
+   "nhom": "task",
+   "du_an": [
+    "cbcc"
+   ],
+   "ghi_chu": "Đề xuất ban đầu. Quản lý việc gọn (bảng, Gantt): tham khảo cho phiếu nhiệm vụ và theo dõi tiến độ."
+  }
+ },
+ "loai": {}
+}
