@@ -6,26 +6,26 @@ Thư viện có **20 repo đã duyệt**. Thêm repo: ghi vào `duyet` của `ng
 
 | Repo | Nhóm | Dự án | Sao | Giấy phép | Điểm | Gắn |
 |---|---|---|---|---|---|---|
-| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | MCP, công cụ cho agent | fine | 63565 | Apache-2.0 | 89 | mcp |
-| [docling-project/docling](https://github.com/docling-project/docling) | Đọc văn bản, OCR, PDF | cbcc, fine | 71925 | MIT | 84 | mcp |
+| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | MCP, công cụ cho agent | fine | 63599 | Apache-2.0 | 89 | mcp |
+| [docling-project/docling](https://github.com/docling-project/docling) | Đọc văn bản, OCR, PDF | cbcc, fine | 71940 | MIT | 84 | mcp |
 | [dolanmiu/docx](https://github.com/dolanmiu/docx) | Soạn, xuất docx/pdf | cbcc, fine | 6031 | MIT | 82 |  |
-| [dream-num/univer](https://github.com/dream-num/univer) | Soạn, xuất docx/pdf | cbcc | 32637 | Apache-2.0 | 87 |  |
+| [dream-num/univer](https://github.com/dream-num/univer) | Soạn, xuất docx/pdf | cbcc | 32643 | Apache-2.0 | 87 |  |
 | [KaiyoDev/zalo-bot-js](https://github.com/KaiyoDev/zalo-bot-js) | Zalo, nhắn tin, bot | fine | 57 | MIT | 80 |  |
-| [kokonut-labs/kokonutui](https://github.com/kokonut-labs/kokonutui) | Giao diện admin React | fine | 2481 | MIT | 80 |  |
+| [kokonut-labs/kokonutui](https://github.com/kokonut-labs/kokonutui) | Giao diện admin React | fine | 2482 | MIT | 80 |  |
 | [langwatch/langwatch](https://github.com/langwatch/langwatch) | Kiểm thử, giám sát LLM | fine | 5077 | Apache-2.0 | 82 |  |
-| [mem0ai/mem0](https://github.com/mem0ai/mem0) | Trí nhớ dài hạn | fine | 70439 | Apache-2.0 | 84 |  |
-| [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | MCP, công cụ cho agent | fine, cbcc | 40991 | Apache-2.0 | 88 | mcp |
-| [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) | Hỏi đáp tài liệu (RAG) | fine, cbcc | 69192 | MIT | 89 |  |
-| [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) | Đọc văn bản, OCR, PDF | cbcc | 35563 | MPL-2.0 | 82 |  |
-| [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | Đọc văn bản, OCR, PDF | cbcc | 94361 | Apache-2.0 | 85 |  |
-| [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) | Xử lý tiếng Việt | fine, cbcc | 3817 | Apache-2.0 | 86 |  |
+| [mem0ai/mem0](https://github.com/mem0ai/mem0) | Trí nhớ dài hạn | fine | 70460 | Apache-2.0 | 84 |  |
+| [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) | MCP, công cụ cho agent | fine, cbcc | 41006 | Apache-2.0 | 88 | mcp |
+| [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) | Hỏi đáp tài liệu (RAG) | fine, cbcc | 69209 | MIT | 89 |  |
+| [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) | Đọc văn bản, OCR, PDF | cbcc | 35571 | MPL-2.0 | 82 |  |
+| [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | Đọc văn bản, OCR, PDF | cbcc | 94406 | Apache-2.0 | 85 |  |
+| [pnnbao97/VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) | Xử lý tiếng Việt | fine, cbcc | 3826 | Apache-2.0 | 86 |  |
 | [RFS-ADRENO/zca-js](https://github.com/RFS-ADRENO/zca-js) | Zalo, nhắn tin, bot | fine, cbcc | 805 | MIT | 87 |  |
-| [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) | Giao diện admin React | fine | 17317 | MIT | 85 |  |
+| [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) | Giao diện admin React | fine | 17321 | MIT | 85 |  |
 | [surveyjs/survey-library](https://github.com/surveyjs/survey-library) | Biểu mẫu, kê khai, ký số | cbcc | 4948 | MIT | 82 |  |
-| [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Ghi âm thành biên bản | cbcc, fine | 27485 | MIT | 81 |  |
+| [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Ghi âm thành biên bản | cbcc, fine | 27494 | MIT | 81 |  |
 | [undertheseanlp/underthesea](https://github.com/undertheseanlp/underthesea) | Xử lý tiếng Việt | cbcc, fine | 1828 | Apache-2.0 | 84 |  |
-| [upstash/context7](https://github.com/upstash/context7) | MCP, công cụ cho agent | fine | 66358 | MIT | 89 | mcp |
-| [usekaneo/kaneo](https://github.com/usekaneo/kaneo) | Giao việc, KPI, tiến độ | cbcc | 10048 | MIT | 84 |  |
+| [upstash/context7](https://github.com/upstash/context7) | MCP, công cụ cho agent | fine | 66380 | MIT | 89 | mcp |
+| [usekaneo/kaneo](https://github.com/usekaneo/kaneo) | Giao việc, KPI, tiến độ | cbcc | 10055 | MIT | 84 |  |
 
 ## Chờ duyệt
 
@@ -33,46 +33,46 @@ Repo săn được, chưa vào thư viện. Chép tên vào `duyet` (kèm `nhom`
 
 ### Khung agent, trợ lý AI
 
-- `deepseek-ai/deepseek-harness` (90 điểm, 294456 sao, TypeScript, MIT): DeepSeek Harness: Everything is a Plugin.
-- `stablyai/orca` (90 điểm, 179499 sao, TypeScript, MIT): Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote r
-- `garrytan/gstack` (90 điểm, 143880 sao, TypeScript, MIT): Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and ot
-- `thedotmack/claude-mem` (90 điểm, 122805 sao, TypeScript, Apache-2.0): Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and inject
-- `paperclipai/paperclip` (90 điểm, 121562 sao, TypeScript, MIT): The open-source app everyone uses to manage agents at work
-- `google-gemini/gemini-cli` (90 điểm, 109945 sao, TypeScript, Apache-2.0): An open-source AI agent that brings the power of Gemini directly into your terminal.
-- `heygen-com/hyperframes` (90 điểm, 101928 sao, TypeScript, Apache-2.0): Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTM
-- `cheaper-inference/OmniRoute` (90 điểm, 93907 sao, TypeScript, MIT): ~11.8B free tokens a month. 423 providers, 66 with free access. 284 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware 
+- `deepseek-ai/deepseek-harness` (90 điểm, 294694 sao, TypeScript, MIT): DeepSeek Harness: Everything is a Plugin.
+- `stablyai/orca` (90 điểm, 181222 sao, TypeScript, MIT): Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote r
+- `garrytan/gstack` (90 điểm, 143938 sao, TypeScript, MIT): Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and ot
+- `thedotmack/claude-mem` (90 điểm, 122844 sao, TypeScript, Apache-2.0): Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and inject
+- `paperclipai/paperclip` (90 điểm, 121719 sao, TypeScript, MIT): The open-source app everyone uses to manage agents at work
+- `google-gemini/gemini-cli` (90 điểm, 109962 sao, TypeScript, Apache-2.0): An open-source AI agent that brings the power of Gemini directly into your terminal.
+- `heygen-com/hyperframes` (90 điểm, 102374 sao, TypeScript, Apache-2.0): Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTM
+- `cheaper-inference/OmniRoute` (90 điểm, 93971 sao, TypeScript, MIT): ~11.8B free tokens a month. 505 providers, 76 with free access. 297 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware 
 
 ### Giao diện chat AI
 
 - `simstudioai/sim` (87 điểm, 30313 sao, TypeScript, Apache-2.0): Sim translates company workflows into background agents. It automates the business processes best suited for AI agents.
-- `yamadashy/repomix` (87 điểm, 29881 sao, TypeScript, MIT): 📦 Repomix is a powerful tool that packs your entire repository into a single, AI-friendly file. Perfect for when you need to feed your codeb
-- `elizaOS/eliza` (86 điểm, 19979 sao, TypeScript, MIT): Open source agentic operating system
-- `leon-ai/leon` (85 điểm, 17776 sao, TypeScript, MIT): 🧠 Leon is your open-source personal assistant.
+- `yamadashy/repomix` (87 điểm, 29897 sao, TypeScript, MIT): 📦 Repomix is a powerful tool that packs your entire repository into a single, AI-friendly file. Perfect for when you need to feed your codeb
+- `elizaOS/eliza` (86 điểm, 19980 sao, TypeScript, MIT): Open source agentic operating system
+- `leon-ai/leon` (85 điểm, 17777 sao, TypeScript, MIT): 🧠 Leon is your open-source personal assistant.
 - `botpress/botpress` (85 điểm, 15020 sao, TypeScript, MIT): The open-source hub to build & deploy GPT/LLM Agents ⚡️
-- `fathah/hermes-desktop` (85 điểm, 14688 sao, TypeScript, MIT): Desktop Companion for Hermes Agent
-- `assistant-ui/assistant-ui` (85 điểm, 13634 sao, TypeScript, MIT): Typescript/React Library for AI Chat 💬🚀
+- `fathah/hermes-desktop` (85 điểm, 14690 sao, TypeScript, MIT): Desktop Companion for Hermes Agent
+- `assistant-ui/assistant-ui` (85 điểm, 13639 sao, TypeScript, MIT): Typescript/React Library for AI Chat 💬🚀
 - `yagop/node-telegram-bot-api` (84 điểm, 9224 sao, TypeScript, MIT): Telegram Bot API for NodeJS
 
 ### Trí nhớ dài hạn
 
-- `EverMind-AI/EverOS` (80 điểm, 14096 sao, Python, Apache-2.0): One portable memory layer for every AI agent: local-first, Markdown-native, user-owned, and self-evolving across apps, tools, and workflows.
+- `EverMind-AI/EverOS` (80 điểm, 14101 sao, Python, Apache-2.0): One portable memory layer for every AI agent: local-first, Markdown-native, user-owned, and self-evolving across apps, tools, and workflows.
 - `Kaelio/ktx` (79 điểm, 1656 sao, TypeScript, Apache-2.0): ktx is an executable context layer for data and analytics agents 🐙 Allow Claude Code, Codex, or other AI agents to query analytical database
 - `MemMachine/MemMachine` (76 điểm, 3104 sao, Python, Apache-2.0): Universal memory layer for AI Agents. It provides scalable, extensible, and interoperable memory storage and retrieval to streamline AI agen
 - `ShenSeanChen/waku-agent` (75 điểm, 2438 sao, Python, MIT): Waku Agent is an open-source AI agent harness you own: loop, memory, evals, and an always-on layer (event inbox, timers, approvals, outbox),
 - `ClaudioDrews/memory-os` (73 điểm, 1435 sao, Python, MIT): A 7-layer memory operating system for Hermes Agent — persistent memory with Qdrant, structured facts, fabric recall, auto-curated wiki, and 
-- `tigerless-labs/agent-memory` (69 điểm, 3731 sao, Python, MIT): Long-term memory runtime for AI agents — plain Markdown as the source of truth, local ranked retrieval, and an independent sleep-time Manage
-- `memvid/memvid` (58 điểm, 17460 sao, Rust, Apache-2.0): Memory layer for AI Agents. Replace complex RAG pipelines with a serverless, single-file memory layer. Give your agents instant retrieval an
+- `tigerless-labs/agent-memory` (69 điểm, 3732 sao, Python, MIT): Long-term memory runtime for AI agents — plain Markdown as the source of truth, local ranked retrieval, and an independent sleep-time Manage
+- `memvid/memvid` (58 điểm, 17461 sao, Rust, Apache-2.0): Memory layer for AI Agents. Replace complex RAG pipelines with a serverless, single-file memory layer. Give your agents instant retrieval an
 
 ### MCP, công cụ cho agent
 
-- `ruvnet/ruflo` (90 điểm, 84258 sao, TypeScript, MIT): 🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. 
-- `reactive-resume/reactive-resume` (88 điểm, 46590 sao, TypeScript, MIT): A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try
-- `DayuanJiang/next-ai-draw-io` (87 điểm, 37536 sao, TypeScript, Apache-2.0): Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.
-- `yikart/AiToEarn` (87 điểm, 29289 sao, TypeScript, MIT): Let's use AI to Earn!
-- `pascalorg/editor` (86 điểm, 26203 sao, TypeScript, MIT): Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.
-- `czlonkowski/n8n-mcp` (86 điểm, 23379 sao, TypeScript, MIT): MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n
-- `apify/apify-mcp-server` (86 điểm, 20643 sao, TypeScript, MIT): The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website 
-- `D4Vinci/Scrapling` (85 điểm, 109303 sao, Python, BSD-3-Clause): 🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://dis
+- `ruvnet/ruflo` (90 điểm, 84282 sao, TypeScript, MIT): 🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. 
+- `reactive-resume/reactive-resume` (88 điểm, 46601 sao, TypeScript, MIT): A one-of-a-kind resume builder that keeps your privacy in mind. Completely secure, customizable, portable, open-source and free forever. Try
+- `DayuanJiang/next-ai-draw-io` (87 điểm, 37547 sao, TypeScript, Apache-2.0): Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.
+- `yikart/AiToEarn` (87 điểm, 29302 sao, TypeScript, MIT): Let's use AI to Earn!
+- `pascalorg/editor` (86 điểm, 26214 sao, TypeScript, MIT): Open-source 3D architecture software for AECO, scan-to-BIM. Agent-friendly, browser-first, MCP, CLI.
+- `czlonkowski/n8n-mcp` (86 điểm, 23384 sao, TypeScript, MIT): MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n
+- `apify/apify-mcp-server` (86 điểm, 20713 sao, TypeScript, MIT): The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website 
+- `D4Vinci/Scrapling` (85 điểm, 109370 sao, Python, BSD-3-Clause): 🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://dis
 
 ### Zalo, nhắn tin, bot
 
@@ -82,48 +82,48 @@ Repo săn được, chưa vào thư viện. Chép tên vào `duyet` (kèm `nhom`
 - `diendh/zca-bridge` (75 điểm, 132 sao, TypeScript, Apache-2.0): Self-hosted Zalo ↔ Chatwoot bridge for Vietnamese customer support teams
 - `sirquy/bestie` (74 điểm, 84 sao, TypeScript, MIT): Local-first AI action assistant for operators: memory, skills, tools, and permission gates to turn work into controlled action.
 - `cuongdev/hermes-zalo-plugin` (72 điểm, 50 sao, JavaScript, MIT): Connect a personal Zalo account to the Hermes Agent gateway via zca-js (unofficial Zalo API). Cross-platform plugin: macOS, Linux, Windows.
-- `cpfriend1721994/zalos` (70 điểm, 58 sao, C++, MIT): A high-performance, ultra-lightweight native Zalo desktop client for Linux
+- `cpfriend1721994/zalos` (70 điểm, 60 sao, C++, MIT): A high-performance, ultra-lightweight native Zalo desktop client for Linux
 - `maitrungduc1410/react-native-zalo-kit` (70 điểm, 58 sao, Kotlin, MIT): Zalo SDK for React Native and Expo: sign in with Zalo, auto-refreshing tokens with secure storage, and user profile on iOS and Android
 
 ### Giao diện admin React
 
-- `Kiranism/next-shadcn-dashboard-starter` (83 điểm, 7381 sao, TypeScript, MIT): Free, open source, AI-first admin dashboard template built with Next.js 16, shadcn/ui, Tailwind CSS, and TypeScript. Production-ready tables
+- `Kiranism/next-shadcn-dashboard-starter` (83 điểm, 7384 sao, TypeScript, MIT): Free, open source, AI-first admin dashboard template built with Next.js 16, shadcn/ui, Tailwind CSS, and TypeScript. Production-ready tables
 - `shadcnstore/shadcn-dashboard-landing-template` (78 điểm, 1310 sao, TypeScript, MIT): Free shadcn admin dashboard template for Next.js: shadcn/ui on Base UI, Tailwind CSS v4, the ShadcnStore Dashboard Kit. MIT.
 
 ### Kiểm thử, giám sát LLM
 
 - `Helicone/helicone` (83 điểm, 6317 sao, TypeScript, Apache-2.0): 🧊 Open source LLM observability platform. One line of code to monitor, evaluate, and experiment. YC W23 🍓
-- `mlflow/mlflow` (82 điểm, 29218 sao, Python, Apache-2.0): The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and 
-- `dataelement/bisheng` (79 điểm, 12595 sao, Python, Apache-2.0): BISHENG is an open-source enterprise Agent platform for building, deploying, and managing AI applications. It combines AI agents, workflows,
-- `evidentlyai/evidently` (66 điểm, 8140 sao, Jupyter Notebook, Apache-2.0): Evidently is ​​an open-source ML and LLM observability framework. Evaluate, test, and monitor any AI-powered system or data pipeline. From t
-- `raga-ai-hub/RagaAI-Catalyst` (63 điểm, 16193 sao, Python, Apache-2.0): Python SDK for Agent AI Observability, Monitoring and Evaluation Framework. Includes features like agent, llm and tools tracing, debugging m
+- `mlflow/mlflow` (82 điểm, 29220 sao, Python, Apache-2.0): The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and 
+- `dataelement/bisheng` (79 điểm, 12609 sao, Python, Apache-2.0): BISHENG is an open-source enterprise Agent platform for building, deploying, and managing AI applications. It combines AI agents, workflows,
+- `evidentlyai/evidently` (66 điểm, 8142 sao, Jupyter Notebook, Apache-2.0): Evidently is ​​an open-source ML and LLM observability framework. Evaluate, test, and monitor any AI-powered system or data pipeline. From t
+- `raga-ai-hub/RagaAI-Catalyst` (63 điểm, 16192 sao, Python, Apache-2.0): Python SDK for Agent AI Observability, Monitoring and Evaluation Framework. Includes features like agent, llm and tools tracing, debugging m
 
 ### Tự động hoá quy trình
 
-- `freestylefly/awesome-gpt-image-2` (87 điểm, 36649 sao, JavaScript, MIT): Prompt as Code / GPT Image 2 / 2.5 提示词与案例库，530+ 个案例、20+ 套工业级模板与可复用 Skills，新增 2.5 同提示词对比专区，附完整提示词与生成记录，持续更新。
-- `HBAI-Ltd/Toonflow-app` (86 điểm, 24378 sao, TypeScript, MIT): 短剧、漫剧制作工具 Toonflow：开源 AI 视频创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像生成和视频生成。融合无限画布、AI Agent 与可视化工作流，支持本地部署、自选模型、跨平台客户端、MCP 与插件扩展。Open-source AI short dr
-- `harry0703/MoneyPrinterTurbo` (85 điểm, 149047 sao, Python, MIT): 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.
-- `triggerdotdev/trigger.dev` (85 điểm, 16946 sao, TypeScript, Apache-2.0): Trigger.dev – build and deploy durable AI agents and workflows
-- `HKUDS/nanobot` (83 điểm, 50738 sao, Python, MIT): Your lightweight open-source personal agent.
-- `bytedance/flowgram.ai` (83 điểm, 8651 sao, TypeScript, MIT): FlowGram is an extensible workflow development framework with built-in canvas, form, variable, and materials that helps developers build AI 
-- `pixlcore/xyops` (83 điểm, 6391 sao, JavaScript, BSD-3-Clause): The next generation of Cronicle: open-source job scheduling, visual workflows, server monitoring, alerting, and incident response.
-- `dagster-io/dagster` (80 điểm, 16545 sao, Python, Apache-2.0): An orchestration platform for the development, production, and observation of data assets.
+- `freestylefly/awesome-gpt-image-2` (87 điểm, 36658 sao, JavaScript, MIT): Prompt as Code / GPT Image 2 / 2.5 提示词与案例库，530+ 个案例、20+ 套工业级模板与可复用 Skills，新增 2.5 同提示词对比专区，附完整提示词与生成记录，持续更新。
+- `HBAI-Ltd/Toonflow-app` (86 điểm, 24442 sao, TypeScript, MIT): 短剧、漫剧制作工具 Toonflow：开源 AI 视频创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像生成和视频生成。融合无限画布、AI Agent 与可视化工作流，支持本地部署、自选模型、跨平台客户端、MCP 与插件扩展。Open-source AI short dr
+- `harry0703/MoneyPrinterTurbo` (85 điểm, 149105 sao, Python, MIT): 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.
+- `triggerdotdev/trigger.dev` (85 điểm, 16947 sao, TypeScript, Apache-2.0): Trigger.dev – build and deploy durable AI agents and workflows
+- `HKUDS/nanobot` (83 điểm, 50749 sao, Python, MIT): Your lightweight open-source personal agent.
+- `bytedance/flowgram.ai` (83 điểm, 8650 sao, TypeScript, MIT): FlowGram is an extensible workflow development framework with built-in canvas, form, variable, and materials that helps developers build AI 
+- `pixlcore/xyops` (83 điểm, 6393 sao, JavaScript, BSD-3-Clause): The next generation of Cronicle: open-source job scheduling, visual workflows, server monitoring, alerting, and incident response.
+- `dagster-io/dagster` (80 điểm, 16548 sao, Python, Apache-2.0): An orchestration platform for the development, production, and observation of data assets.
 
 ### Hỏi đáp tài liệu (RAG)
 
-- `LibreChat-AI/LibreChat` (88 điểm, 48171 sao, TypeScript, MIT): The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagent
-- `ItzCrazyKns/Vane` (87 điểm, 38510 sao, TypeScript, MIT): Vane is an AI-powered answering engine.
-- `Graphify-Labs/graphify` (85 điểm, 160577 sao, Python, Apache-2.0): Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso
-- `langchain-ai/langchain` (85 điểm, 150747 sao, Python, MIT): The agent engineering platform.
-- `Shubhamsaboo/awesome-llm-apps` (85 điểm, 147985 sao, Python, Apache-2.0): 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.
-- `unclecode/crawl4ai` (85 điểm, 88945 sao, Python, Apache-2.0): Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Full
-- `headroomlabs-ai/headroom` (84 điểm, 82031 sao, Python, Apache-2.0): Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JS
-- `HKUDS/DeepTutor` (84 điểm, 67228 sao, Python, Apache-2.0): DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info
+- `LibreChat-AI/LibreChat` (88 điểm, 48196 sao, TypeScript, MIT): The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagent
+- `ItzCrazyKns/Vane` (87 điểm, 38513 sao, TypeScript, MIT): Vane is an AI-powered answering engine.
+- `Graphify-Labs/graphify` (85 điểm, 160728 sao, Python, Apache-2.0): Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Curso
+- `langchain-ai/langchain` (85 điểm, 150772 sao, Python, MIT): The agent engineering platform.
+- `Shubhamsaboo/awesome-llm-apps` (85 điểm, 148038 sao, Python, Apache-2.0): 100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.
+- `unclecode/crawl4ai` (85 điểm, 88976 sao, Python, Apache-2.0): Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Full
+- `headroomlabs-ai/headroom` (84 điểm, 82049 sao, Python, Apache-2.0): Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JS
+- `HKUDS/DeepTutor` (84 điểm, 67333 sao, Python, Apache-2.0): DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs: https://deeptutor.info
 
 ### Xử lý tiếng Việt
 
-- `lumtekvn/lumreels` (87 điểm, 786 sao, JavaScript, MIT): Text to vertical video in 160+ styles: AI codes each scene (HTML/SVG/WebGL), renders a 9:16 MP4 with music and English/Vietnamese voice. Edi
-- `CHANPAJN/antigravity-langpack` (83 điểm, 227 sao, JavaScript, MIT): Install once, survives every app update — zero-asar-patch native UI localization pack (15 offline locales x 3,003 terms) for Google Antigrav
+- `lumtekvn/lumreels` (87 điểm, 795 sao, JavaScript, MIT): Text to vertical video in 160+ styles: AI codes each scene (HTML/SVG/WebGL), renders a 9:16 MP4 with music and English/Vietnamese voice. Edi
+- `CHANPAJN/antigravity-langpack` (83 điểm, 227 sao, JavaScript, MIT): Install once, survives every update. Multi-language UI pack for Google Antigravity, Antigravity IDE & VS Code: 15 offline locales (3,331 ter
 - `chienbm98/foxprofile` (78 điểm, 222 sao, Python, MIT): Free, open-source anti-detect browser profile manager: per-profile fingerprint, cookies and proxy, Camoufox and Chrome engines, desktop app,
 - `bigdargon/hostsVN` (76 điểm, 613 sao, Hosts File, MIT): Hosts block ads of Vietnamese
 - `notivn/AIEV` (76 điểm, 168 sao, TypeScript, MIT): Automatic AI video editing. Claude directs HyperFrames (HTML + GSAP motion graphics) and Remotion (timeline assembly) to turn raw footage in
@@ -133,40 +133,40 @@ Repo săn được, chưa vào thư viện. Chép tên vào `duyet` (kèm `nhom`
 
 ### Đọc văn bản, OCR, PDF
 
-- `datalab-to/marker` (83 điểm, 41252 sao, Python, Apache-2.0): Convert PDF to markdown + JSON quickly with high accuracy
-- `datalab-to/surya` (81 điểm, 21681 sao, Python, Apache-2.0): OCR, layout analysis, reading order, table recognition in 90+ languages
-- `yusufkaraaslan/Skill_Seekers` (80 điểm, 15502 sao, Python, MIT): Convert documentation websites, GitHub repositories, and PDFs into Claude AI skills with automatic conflict detection
-- `tesseract-ocr/tesseract` (79 điểm, 77913 sao, C++, Apache-2.0): Tesseract Open Source OCR Engine (main repository)
-- `datalab-to/chandra` (79 điểm, 12844 sao, Python, Apache-2.0): OCR model that handles complex tables, forms, handwriting with full layout.
-- `YaoFANGUK/video-subtitle-extractor` (79 điểm, 9804 sao, Python, Apache-2.0): 视频硬字幕提取，生成srt文件。无需申请第三方API，本地实现文本识别。基于深度学习的视频字幕提取框架，包含字幕区域检测、字幕内容提取。A GUI tool for extracting hard-coded subtitle (hardsub) from videos and 
-- `oomol-lab/pdf-craft` (78 điểm, 6901 sao, Python, MIT): PDF craft can convert PDF files into various other formats. This project will focus on processing PDF files of scanned books.
+- `datalab-to/marker` (83 điểm, 41255 sao, Python, Apache-2.0): Convert PDF to markdown + JSON quickly with high accuracy
+- `datalab-to/surya` (81 điểm, 21682 sao, Python, Apache-2.0): OCR, layout analysis, reading order, table recognition in 90+ languages
+- `yusufkaraaslan/Skill_Seekers` (80 điểm, 15505 sao, Python, MIT): Convert documentation websites, GitHub repositories, and PDFs into Claude AI skills with automatic conflict detection
+- `tesseract-ocr/tesseract` (79 điểm, 77918 sao, C++, Apache-2.0): Tesseract Open Source OCR Engine (main repository)
+- `datalab-to/chandra` (79 điểm, 12843 sao, Python, Apache-2.0): OCR model that handles complex tables, forms, handwriting with full layout.
+- `YaoFANGUK/video-subtitle-extractor` (79 điểm, 9805 sao, Python, Apache-2.0): 视频硬字幕提取，生成srt文件。无需申请第三方API，本地实现文本识别。基于深度学习的视频字幕提取框架，包含字幕区域检测、字幕内容提取。A GUI tool for extracting hard-coded subtitle (hardsub) from videos and 
+- `oomol-lab/pdf-craft` (78 điểm, 6902 sao, Python, MIT): PDF craft can convert PDF files into various other formats. This project will focus on processing PDF files of scanned books.
 - `opendataloader-project/opendataloader-pdf` (77 điểm, 30453 sao, Java, Apache-2.0): PDF Parser for AI-ready data. Open-source.
 
 ### Soạn, xuất docx/pdf
 
 - `ether/etherpad` (85 điểm, 18666 sao, TypeScript, Apache-2.0): Etherpad: A modern really-real-time collaborative document editor.
-- `genspark-ai/genoffice` (85 điểm, 14742 sao, TypeScript, Apache-2.0): Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and
-- `Hufe921/canvas-editor` (82 điểm, 5288 sao, TypeScript, MIT): A Canvas/SVG-based rich text editor
-- `pdfme/pdfme` (82 điểm, 5192 sao, TypeScript, MIT): Open-source PDF generation library built with TypeScript and React. Features a WYSIWYG template designer, PDF viewer, and powerful generatio
+- `genspark-ai/genoffice` (85 điểm, 14804 sao, TypeScript, Apache-2.0): Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and
+- `Hufe921/canvas-editor` (82 điểm, 5289 sao, TypeScript, MIT): A Canvas/SVG-based rich text editor
+- `pdfme/pdfme` (82 điểm, 5193 sao, TypeScript, MIT): Open-source PDF generation library built with TypeScript and React. Features a WYSIWYG template designer, PDF viewer, and powerful generatio
 - `eKoopmans/html2pdf.js` (82 điểm, 4940 sao, JavaScript, MIT): Client-side HTML-to-PDF rendering using pure JS.
-- `chrisryugj/kordoc` (81 điểm, 3314 sao, TypeScript, MIT): 📄 한국 공문서를 AI가 읽고 쓰게 합니다. HWP·HWPX·PDF·오피스·스캔 이미지를 Markdown으로, Markdown을 HWPX 공문서로 바꾸고 양식 채우기·신구대조·서식 보존 편집까지. 라이브러리·CLI·MCP 서버 / Korean docu
-- `flyfish-dev/file-viewer` (81 điểm, 3285 sao, TypeScript, Apache-2.0): Preview 275+ file formats in the browser: Office, PDF, OFD, CAD, 3D, archives. Pure frontend, no server conversion. Vue / React / Svelte / W
+- `chrisryugj/kordoc` (81 điểm, 3322 sao, TypeScript, MIT): 📄 한국 공문서를 AI가 읽고 쓰게 합니다. HWP·HWPX·PDF·오피스·스캔 이미지를 Markdown으로, Markdown을 HWPX 공문서로 바꾸고 양식 채우기·신구대조·서식 보존 편집까지. 라이브러리·CLI·MCP 서버 / Korean docu
+- `flyfish-dev/file-viewer` (81 điểm, 3290 sao, TypeScript, Apache-2.0): Preview 275+ file formats in the browser: Office, PDF, OFD, CAD, 3D, archives. Pure frontend, no server conversion. Vue / React / Svelte / W
 - `shadcn-labs/pdfcn` (81 điểm, 3258 sao, TypeScript, MIT): Beautiful pdf components, built on Takumi and Forme. 100% Free, Zero config, one command setup.
 
 ### Ghi âm thành biên bản
 
-- `OpenWhispr/openwhispr` (85 điểm, 13292 sao, JavaScript, MIT): Voice-to-text dictation app with local (Nvidia Parakeet/Whisper) and cloud models (BYOK). Privacy-first and available cross-platform.
-- `jamiepine/voicebox` (84 điểm, 62765 sao, Python, MIT): The open-source AI voice studio. Clone, dictate, create.
-- `nexmoe/VidBee` (84 điểm, 11316 sao, TypeScript, MIT): Download video and audio from 1000+ sites, transcribe locally with speaker labels, and summarize, translate, or chat with your media using y
-- `getopenscreen/openscreen` (84 điểm, 9403 sao, TypeScript, MIT): Record your screen, ship a demo. Free and open-source, GPU-accelerated, no watermarks, no subscriptions. Windows, macOS, Linux. Actively mai
-- `buxuku/SmartSub` (83 điểm, 6331 sao, TypeScript, MIT): 视频转字幕、字幕翻译、AI 配音与声音克隆、字幕烧录——免费开源的一站式桌面工具。基于 Whisper / FunASR 等本地模型离线语音转文字，批量处理 + 全平台 GPU 加速，跨 Windows / macOS / Linux。Free, open-source desk
-- `liuzhao1225/YouDub-Desktop` (82 điểm, 5977 sao, TypeScript, Apache-2.0): Open-source AI video localization and dubbing for YouTube/Bilibili: speech recognition, subtitle translation, voice cloning, audio mixing an
-- `FrigadeHQ/yogurt` (82 điểm, 4780 sao, TypeScript, MIT): Private AI meeting notes that stay on your computer. No meeting bot. Free and open source for Mac, Windows and Linux. An alternative to Gran
-- `m-bain/whisperX` (81 điểm, 26770 sao, Python, BSD-2-Clause): WhisperX:  Automatic Speech Recognition with Word-level Timestamps (& Diarization)
+- `OpenWhispr/openwhispr` (85 điểm, 13335 sao, JavaScript, MIT): Voice-to-text dictation app with local (Nvidia Parakeet/Whisper) and cloud models (BYOK). Privacy-first and available cross-platform.
+- `jamiepine/voicebox` (84 điểm, 62797 sao, Python, MIT): The open-source AI voice studio. Clone, dictate, create.
+- `nexmoe/VidBee` (84 điểm, 11325 sao, TypeScript, MIT): Download video and audio from 1000+ sites, transcribe locally with speaker labels, and summarize, translate, or chat with your media using y
+- `getopenscreen/openscreen` (84 điểm, 9433 sao, TypeScript, MIT): Record your screen, ship a demo. Free and open-source, GPU-accelerated, no watermarks, no subscriptions. Windows, macOS, Linux. Actively mai
+- `buxuku/SmartSub` (83 điểm, 6338 sao, TypeScript, MIT): 视频转字幕、字幕翻译、AI 配音与声音克隆、字幕烧录——免费开源的一站式桌面工具。基于 Whisper / FunASR 等本地模型离线语音转文字，批量处理 + 全平台 GPU 加速，跨 Windows / macOS / Linux。Free, open-source desk
+- `liuzhao1225/YouDub-Desktop` (82 điểm, 5980 sao, TypeScript, Apache-2.0): Open-source AI video localization and dubbing for YouTube/Bilibili: speech recognition, subtitle translation, voice cloning, audio mixing an
+- `FrigadeHQ/yogurt` (82 điểm, 4809 sao, TypeScript, MIT): Private AI meeting notes that stay on your computer. No meeting bot. Free and open source for Mac, Windows and Linux. An alternative to Gran
+- `m-bain/whisperX` (81 điểm, 26790 sao, Python, BSD-2-Clause): WhisperX:  Automatic Speech Recognition with Word-level Timestamps (& Diarization)
 
 ### Biểu mẫu, kê khai, ký số
 
-- `react-hook-form/react-hook-form` (88 điểm, 44940 sao, TypeScript, MIT): 📋 React Hooks for form state management and validation (Web + React Native)
+- `react-hook-form/react-hook-form` (88 điểm, 44942 sao, TypeScript, MIT): 📋 React Hooks for form state management and validation (Web + React Native)
 - `didi/xiaoju-survey` (74 điểm, 3810 sao, TypeScript, Apache-2.0): XIAOJUSURVEY is an enterprises form builder and analytics platform that allows users to create questionnaires, exams, polls, quizzes, and an
 - `cakephp/cakephp` (73 điểm, 8794 sao, PHP, MIT): CakePHP: The Rapid Development Framework for PHP - Official Repository
 - `heartcombo/simple_form` (56 điểm, 8221 sao, Ruby, MIT): Forms made easy for Rails! It's tied to a simple DSL, with no opinion on markup.
@@ -174,5 +174,5 @@ Repo săn được, chưa vào thư viện. Chép tên vào `duyet` (kèm `nhom`
 ### Giao việc, KPI, tiến độ
 
 - `AhmadHassan-BTed/Jantt` (82 điểm, 6231 sao, TypeScript, MIT): Free, open-source Gantt charts and roadmaps with built-in AI. No code, no paywalls: plan timelines, Kanban, dependencies, and budgets offlin
-- `kanboard/kanboard` (74 điểm, 10010 sao, PHP, MIT): Kanban project management software
+- `kanboard/kanboard` (74 điểm, 10011 sao, PHP, MIT): Kanban project management software
 - `automazeio/ccpm` (66 điểm, 8495 sao, Shell, MIT): Project management skill system for Agents that uses GitHub Issues and Git worktrees for parallel agent execution.
