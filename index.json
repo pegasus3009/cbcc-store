@@ -1,7 +1,7 @@
 {
   "format": "javis-pack-index",
   "format_version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "store": {
     "name": "Civi Store",
     "url": "https://github.com/pegasus3009/cbcc-store"
@@ -50,10 +50,10 @@
         "en": "CBCC OS basics"
       },
       "description": {
-        "vi": "Bộ khởi đầu cho cán bộ, công chức cấp xã: hồ sơ công vụ, tiếp nhận văn bản đến, quy trình dự thảo chuẩn, kiểm thể thức, căn cứ, thẩm quyền, báo cáo định kỳ, kế hoạch triển khai, tổng hợp giao ban.",
-        "en": "Starter set for commune-level officials: civil-service profile, incoming documents, standard drafting process, format and legal-basis checks, periodic reports, implementation plans, weekly briefings."
+        "vi": "Bộ khởi đầu cho cán bộ, công chức cấp xã: hồ sơ công vụ, tiếp nhận văn bản đến, quy trình dự thảo chuẩn, kiểm thể thức, căn cứ, thẩm quyền, báo cáo định kỳ, kế hoạch triển khai, tổng hợp giao ban, trợ lý đọc văn bản trình ký cho lãnh đạo UBND (đất đai, xây dựng).",
+        "en": "Starter set for commune-level officials: civil-service profile, incoming documents, standard drafting process, format and legal-basis checks, periodic reports, implementation plans, weekly briefings, a reading assistant for UBND leaders signing documents (land, construction)."
       },
-      "version": "0.3.0",
+      "version": "0.4.0",
       "author": {
         "name": "Admin CBCC OS"
       },
@@ -64,12 +64,12 @@
       },
       "tier": "data",
       "verified": true,
-      "updated": "2026-12-04",
+      "updated": "2026-12-14",
       "homepage": "https://github.com/pegasus3009/cbcc-store",
       "download": {
-        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.3.0.zip",
-        "sha256": "c31ca7509423dcec37a48189b5ed87d8866581db4d80245e8be43f78a709af0c",
-        "size": 28281
+        "url": "https://raw.githubusercontent.com/pegasus3009/cbcc-store/main/dist/cbcc.co-ban-0.4.0.zip",
+        "sha256": "544c6d394ec7a991628143c04d32ca2e63a96327b45fe1c16bfadf75fd8ace38",
+        "size": 39997
       }
     },
     {
