@@ -3,13 +3,15 @@ name: Đọc văn bản trình ký lĩnh vực đất đai
 slug: dv-trinh-ky-dat-dai
 description: "Rà văn bản đất đai trình lãnh đạo UBND xã ký: thẩm quyền, căn cứ theo ngày tiếp nhận, diện tích, chủ thể, nguồn gốc, công khai, rủi ro."
 group: Lãnh đạo
-version: 0.1.0
+version: 0.2.0
 pham_vi: Toàn quốc, chính quyền địa phương 2 cấp; văn bản cấp tỉnh đọc từ hồ sơ công vụ
 can_cu_kiem_tra: 2026-12-14
 nguoi_duyet: Admin CBCC OS
 ---
 
 # Đọc văn bản trình ký lĩnh vực đất đai
+
+Lĩnh vực theo điểm c khoản 2 Điều 15 Nghị định 150/2025/NĐ-CP, sửa đổi, bổ sung bởi Nghị định 370/2025/NĐ-CP (phần đất đai; phần nông nghiệp, môi trường khác dùng skill `dv-trinh-ky-nong-nghiep-moi-truong`).
 
 ## Khi nào dùng
 - Lãnh đạo UBND xã được trình ký văn bản đất đai: cấp Giấy chứng nhận lần đầu, đăng ký biến động thuộc thẩm quyền xã, thu hồi đất, giao đất, cho thuê đất, chuyển mục đích sử dụng đất, phương án bồi thường, hỗ trợ, tái định cư, quyết định xử phạt vi phạm hành chính về đất đai, biên bản hòa giải tranh chấp đất đai, văn bản xác nhận nguồn gốc, thời điểm sử dụng đất.

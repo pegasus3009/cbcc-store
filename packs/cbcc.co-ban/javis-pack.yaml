@@ -1,13 +1,13 @@
 format: javis-pack
 spec: 1
 id: cbcc.co-ban
-version: 0.4.0
+version: 0.5.0
 name:
   vi: "CBCC OS cơ bản"
   en: "CBCC OS basics"
 description:
-  vi: "Bộ khởi đầu cho cán bộ, công chức cấp xã: hồ sơ công vụ, tiếp nhận văn bản đến, quy trình dự thảo chuẩn, kiểm thể thức, căn cứ, thẩm quyền, báo cáo định kỳ, kế hoạch triển khai, tổng hợp giao ban, trợ lý đọc văn bản trình ký cho lãnh đạo UBND (đất đai, xây dựng)."
-  en: "Starter set for commune-level officials: civil-service profile, incoming documents, standard drafting process, format and legal-basis checks, periodic reports, implementation plans, weekly briefings, a reading assistant for UBND leaders signing documents (land, construction)."
+  vi: "Bộ khởi đầu cho cán bộ, công chức cấp xã: hồ sơ công vụ, tiếp nhận văn bản đến, quy trình dự thảo chuẩn, kiểm thể thức, căn cứ, thẩm quyền, báo cáo định kỳ, kế hoạch triển khai, tổng hợp giao ban, trợ lý đọc văn bản trình ký cho lãnh đạo UBND (đủ 10 lĩnh vực theo Nghị định 150/2025/NĐ-CP)."
+  en: "Starter set for commune-level officials: civil-service profile, incoming documents, standard drafting process, format and legal-basis checks, periodic reports, implementation plans, weekly briefings, a reading assistant for UBND leaders signing documents (all 10 fields of Decree 150/2025)."
 author:
   name: "Admin CBCC OS"
 license: MIT
@@ -15,6 +15,6 @@ homepage: "https://github.com/pegasus3009/cbcc-store"
 compat:
   app: ">=0.646.0"
 provides:
-  skills: [dv-ho-so-cong-vu, dv-tiep-nhan-van-ban-den, dv-quy-trinh-du-thao, dv-kiem-tra-the-thuc, dv-kiem-tra-can-cu-tham-quyen, dv-soan-bao-cao-dinh-ky, dv-soan-ke-hoach-trien-khai, dv-tong-hop-giao-ban, dv-trinh-ky-dat-dai, dv-trinh-ky-xay-dung]
+  skills: [dv-ho-so-cong-vu, dv-tiep-nhan-van-ban-den, dv-quy-trinh-du-thao, dv-kiem-tra-the-thuc, dv-kiem-tra-can-cu-tham-quyen, dv-soan-bao-cao-dinh-ky, dv-soan-ke-hoach-trien-khai, dv-tong-hop-giao-ban, dv-trinh-ky-van-phong, dv-trinh-ky-tu-phap-ho-tich, dv-trinh-ky-doi-ngoai, dv-trinh-ky-tai-chinh-ke-hoach, dv-trinh-ky-xay-dung, dv-trinh-ky-cong-thuong, dv-trinh-ky-dat-dai, dv-trinh-ky-nong-nghiep-moi-truong, dv-trinh-ky-noi-vu, dv-trinh-ky-giao-duc, dv-trinh-ky-van-hoa-khcn-thong-tin, dv-trinh-ky-y-te]
   agents: [tham-muu-du-thao, kiem-tra-du-thao, tro-ly-lanh-dao-ubnd]
   workflows: [dv-du-thao-chuan]

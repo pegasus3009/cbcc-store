@@ -3,7 +3,7 @@ name: Đọc văn bản trình ký lĩnh vực xây dựng
 slug: dv-trinh-ky-xay-dung
 description: "Rà văn bản xây dựng trình lãnh đạo UBND xã ký: giấy phép, xử phạt, cưỡng chế trật tự xây dựng, dự án của xã; thẩm quyền, căn cứ, thời hạn."
 group: Lãnh đạo
-version: 0.1.0
+version: 0.2.0
 pham_vi: Toàn quốc, chính quyền địa phương 2 cấp; văn bản cấp tỉnh đọc từ hồ sơ công vụ
 can_cu_kiem_tra: 2026-12-14
 nguoi_duyet: Admin CBCC OS
@@ -11,8 +11,11 @@ nguoi_duyet: Admin CBCC OS
 
 # Đọc văn bản trình ký lĩnh vực xây dựng
 
+Lĩnh vực theo điểm b khoản 2 Điều 15 Nghị định 150/2025/NĐ-CP, sửa đổi, bổ sung bởi Nghị định 370/2025/NĐ-CP (phần xây dựng, hạ tầng, giao thông; phần công nghiệp, thương mại dùng skill `dv-trinh-ky-cong-thuong`).
+
 ## Khi nào dùng
 - Lãnh đạo UBND xã được trình ký: giấy phép xây dựng (cấp, điều chỉnh, gia hạn, cấp lại, thu hồi), biên bản và quyết định xử phạt vi phạm hành chính về trật tự xây dựng, quyết định áp dụng biện pháp khắc phục hậu quả, quyết định cưỡng chế, văn bản đình chỉ thi công, văn bản phê duyệt hoặc trình dự án, báo cáo kinh tế kỹ thuật của xã.
+- Quy hoạch, kiến trúc, phát triển đô thị, hạ tầng kỹ thuật (cấp thoát nước, chiếu sáng, cây xanh, nghĩa trang trừ nghĩa trang liệt sĩ), nhà ở, công sở, vật liệu xây dựng, giao thông.
 - Agent `tro-ly-lanh-dao-ubnd` tự gọi skill này khi văn bản thuộc lĩnh vực xây dựng.
 
 ## Nguồn
