@@ -22,6 +22,7 @@ VER="a"*43
 
 class Ctx:
     def __init__(self,d):
+        self.source="pack"
         self.data_dir=Path(d)
         self.routes=[]
         self.well={}

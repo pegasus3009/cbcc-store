@@ -1,9 +1,10 @@
 name: Civi Gate
 slug: cbcc-gate
-version: 0.1.0
+version: 0.2.1
 description: Cổng MCP thử nghiệm, mặc định chỉ đọc dữ liệu công khai do chủ máy chọn.
 author: CBCC OS
-enabled: false
+# Pack ledger defaults OFF; plugin manifest must permit loading after owner enables the pack.
+enabled: true
 min_mode: readonly
 tools: []
 hooks: []

@@ -1,7 +1,7 @@
 format: javis-pack
 spec: 1
 id: cbcc.gate
-version: 0.1.0
+version: 0.2.1
 name:
   vi: Civi Gate (thử nghiệm)
   en: Civi Gate (pilot)
