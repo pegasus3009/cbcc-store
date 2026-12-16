@@ -3,7 +3,7 @@ name: Kiểm tra căn cứ và thẩm quyền
 slug: dv-kiem-tra-can-cu-tham-quyen
 description: "Rà từng căn cứ pháp lý của dự thảo (có thật, còn hiệu lực, đúng điều khoản) và thẩm quyền ban hành, thẩm quyền ký; nêu rõ chỗ chưa kiểm được."
 group: Soạn thảo
-version: 0.1.0
+version: 0.1.1
 pham_vi: Toàn quốc, chính quyền địa phương 2 cấp
 can_cu_kiem_tra: 2026-12-04
 nguoi_duyet: Admin CBCC OS
@@ -22,6 +22,7 @@ nguoi_duyet: Admin CBCC OS
   - Văn bản được viện dẫn: bản trong `sources/01-vbqppl/`, `sources/02-van-ban-cap-tren/`, có frontmatter `tinh_trang` và `kiem_tra_hieu_luc`.
   - Quy chế làm việc và văn bản phân công của đơn vị (`sources/04-chuc-nang-nhiem-vu/`).
   - Hồ sơ công vụ của người dùng (`cbcc_ho_so` op=xem) để biết họ tham mưu cho ai.
+  - Danh mục thủ tục hành chính của tỉnh, thành phố (tool `cbcc_tthc`) khi văn bản giải quyết thủ tục hành chính.
 - **Tham khảo**:
   - Cổng thông tin chính thống: Cơ sở dữ liệu quốc gia về pháp luật, Công báo, cổng của Chính phủ, của tỉnh, thành phố.
   - Wiki nghiệp vụ của đơn vị.
@@ -56,6 +57,7 @@ Với mỗi văn bản:
 5. **Mức kết luận**: `đã kiểm` / `chưa kiểm được` / `sai` hoặc `hết hiệu lực`.
 
 ### 3. Kiểm thẩm quyền ban hành
+- Văn bản giải quyết thủ tục hành chính: tra tool `cbcc_tthc` op=tra trước, lấy cấp thực hiện và quyết định công bố từ danh mục của tỉnh, thành phố; ghi rõ ngày cập nhật của danh mục.
 - Loại văn bản có đúng thẩm quyền của chủ thể không:
   - VBQPPL của UBND cấp xã chỉ ban hành khi luật, nghị quyết của Quốc hội giao, hoặc để thực hiện nhiệm vụ, quyền hạn được phân cấp (Luật số 64/2025/QH15 sửa đổi bởi Luật số 87/2025/QH15).
   - Văn bản hành chính: theo chức năng, nhiệm vụ của UBND cấp xã ở Luật số 72/2025/QH15.

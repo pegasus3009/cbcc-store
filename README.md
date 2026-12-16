@@ -7,7 +7,7 @@ Kho chỉ chứa **mẫu**: không chứa văn bản nội bộ, dữ liệu cá
 ## Gói hiện có
 | Gói | Phiên bản | Gồm |
 |---|---|---|
-| `cbcc.co-ban` - CBCC OS cơ bản | 0.5.0 | Hồ sơ công vụ, văn bản đến, quy trình dự thảo, kiểm thể thức, căn cứ, báo cáo, kế hoạch, giao ban; agent `tro-ly-lanh-dao-ubnd` đọc văn bản trình ký cho lãnh đạo UBND, kèm 12 skill `dv-trinh-ky-*` phủ đủ 10 lĩnh vực theo Điều 15 Nghị định 150/2025/NĐ-CP (sửa đổi bởi Nghị định 370/2025/NĐ-CP) |
+| `cbcc.co-ban` - CBCC OS cơ bản | 0.6.0 | Hồ sơ công vụ, văn bản đến, quy trình dự thảo, kiểm thể thức, căn cứ, báo cáo, kế hoạch, giao ban; agent `tro-ly-lanh-dao-ubnd` đọc văn bản trình ký cho lãnh đạo UBND, kèm 12 skill `dv-trinh-ky-*` phủ đủ 10 lĩnh vực theo Điều 15 Nghị định 150/2025/NĐ-CP (sửa đổi bởi Nghị định 370/2025/NĐ-CP) |
 | `cbcc.vai-tro` - Trợ lý theo vị trí công tác | 0.1.0 | 25 agent `vt-<mã>` khối Đảng, Chính quyền, MTTQ (nguồn mẫu FINE AI, sinh bằng `tools/sinh_vai_tro.py`) |
 | 7 gói kết nối chép từ Javis Store | theo Javis Store | Google Workspace, Gmail, Google Calendar, Google Sheets, Google Tasks, Zalo mở rộng, Playwright. Danh sách hiện tại: `bao-cao/quet-javis-store.md` |
 
