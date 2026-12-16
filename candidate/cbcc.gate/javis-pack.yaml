@@ -1,0 +1,18 @@
+format: javis-pack
+spec: 1
+id: cbcc.gate
+version: 0.1.0
+name:
+  vi: Civi Gate (thử nghiệm)
+  en: Civi Gate (pilot)
+description:
+  vi: Cổng MCP OAuth cho ChatGPT và Claude; chỉ chia sẻ nội dung chủ máy công bố và nhận yêu cầu chờ duyệt.
+  en: OAuth MCP gateway for ChatGPT and Claude; owner-published content and review-only requests.
+author:
+  name: CBCC OS
+license: MIT
+compat:
+  app: "==0.708.0"
+provides:
+  plugins:
+    - plugins/cbcc-gate

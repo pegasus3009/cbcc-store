@@ -1,0 +1,22 @@
+/workspace/scratch/4c6e061a52a4/tests/test_civi_gate.py:11: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient
+test_access_isolation (__main__.Gate.test_access_isolation) ... ok
+test_admin_requires_real_session_and_origin (__main__.Gate.test_admin_requires_real_session_and_origin) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/starlette/testclient.py:455: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+  return super().request(
+ok
+test_bad_json_notification_and_size (__main__.Gate.test_bad_json_notification_and_size) ... ok
+test_dcr_allowlist (__main__.Gate.test_dcr_allowlist) ... ok
+test_http_oauth_full_roundtrip (__main__.Gate.test_http_oauth_full_roundtrip) ... ok
+test_metadata_pinned_and_unauthorized (__main__.Gate.test_metadata_pinned_and_unauthorized) ... ok
+test_pkce_resource_and_single_use (__main__.Gate.test_pkce_resource_and_single_use) ... ok
+test_refresh_rotation_replay_and_revocation (__main__.Gate.test_refresh_rotation_replay_and_revocation) ... ok
+test_request_approval_and_result (__main__.Gate.test_request_approval_and_result) ... ok
+test_space_disable_and_publication_rules (__main__.Gate.test_space_disable_and_publication_rules) ... ok
+test_version_and_password_fail_closed (__main__.Gate.test_version_and_password_fail_closed) ... ok
+test_write_denial_tool_enforcement (__main__.Gate.test_write_denial_tool_enforcement) ... ok
+test_wrong_pkce_and_csrf (__main__.Gate.test_wrong_pkce_and_csrf) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.201s
+
+OK
