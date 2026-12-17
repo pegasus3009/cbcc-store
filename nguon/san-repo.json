@@ -357,6 +357,17 @@
     "cbcc"
    ],
    "ghi_chu": "Đề xuất ban đầu. Quản lý việc gọn (bảng, Gantt): tham khảo cho phiếu nhiệm vụ và theo dõi tiến độ."
+  },
+  "vbc-official/vn-tmdt-compliance": {
+   "nhom": "form",
+   "du_an": [
+    "cbcc"
+   ],
+   "ghi_chu": "Bộ kỹ năng chuẩn hóa pháp lý website thương mại điện tử theo Luật TMĐT 2025, Nghị định 248/2026/NĐ-CP và thể thức Nghị định 30/2020/NĐ-CP: phân loại Thông báo (Mẫu 01) hay Đăng ký (Mẫu 02, Đề án 05), mẫu 9 văn bản quy định, tờ khai, quyết định ban hành. Hai công cụ Node đi kèm (xuất PDF, kiểm tra web) cần playwright và pdf-lib, không chạy tự động. Không đưa ĐKKD, CCCD thật vào kho công khai.",
+   "gan": {
+    "kieu": "skill",
+    "duong_dan": "skills/vn-tmdt-compliance"
+   }
   }
  },
  "loai": {}
