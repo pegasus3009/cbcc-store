@@ -1,6 +1,6 @@
-# Quét Javis Store - 2026-12-15
+# Quét Javis Store - 2026-12-17
 
-Nguồn: `blogminhquy/javis-store@46794bc`. Gói kết nối tìm thấy: 53. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
+Nguồn: `blogminhquy/javis-store@ac99dbe`. Gói kết nối tìm thấy: 53. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
 
 ## Đã duyệt, có trong Civi Store (7)
 
@@ -56,11 +56,11 @@ Nguồn: `blogminhquy/javis-store@46794bc`. Gói kết nối tìm thấy: 53. Tr
 | `javis.meta-ads-graph` | Meta Ads (Facebook & Instagram) | 1.0.1 | nhóm 'quang-cao': Quảng cáo, không thuộc công vụ. |
 | `javis.mineflow` | Mineflow | 1.0.1 | nhóm 'marketing': Marketing, không thuộc công vụ. |
 | `javis.nhanh` | Nhanh.vn | 1.0.2 | nhóm 'ban-hang': Bán hàng, không thuộc công vụ. |
-| `javis.pancake-chat` | Pancake hội thoại | 1.3.0 | Hộp thư bán hàng. |
+| `javis.pancake-chat` | Pancake hội thoại | 1.3.1 | Hộp thư bán hàng. |
 | `javis.pancake-pos` | Pancake POS | 1.0.0 | nhóm 'ban-hang': Bán hàng, không thuộc công vụ. |
 | `javis.resend` | Resend | 1.0.0 | nhóm 'marketing': Marketing, không thuộc công vụ. |
 | `javis.sapo` | Sapo | 1.0.1 | nhóm 'ban-hang': Bán hàng, không thuộc công vụ. |
-| `javis.shopee-chat` | Shopee: Chat với người mua | 1.0.0 | Hộp thư bán hàng. |
+| `javis.shopee-chat` | Shopee: Chat với người mua | 1.0.1 | Hộp thư bán hàng. |
 | `javis.shopify` | Shopify | 1.0.3 | nhóm 'ban-hang': Bán hàng, không thuộc công vụ. |
 | `javis.supabase` | Supabase | 1.0.0 | nhóm 'lap-trinh': Công cụ lập trình, hosting: chỉ dành cho Admin, cài tay khi cần. |
 | `javis.systeme-io` | Systeme.io | 1.0.0 | nhóm 'marketing': Marketing, không thuộc công vụ. |
@@ -73,4 +73,4 @@ Nguồn: `blogminhquy/javis-store@46794bc`. Gói kết nối tìm thấy: 53. Tr
 | `javis.webcake-landing-web` | Webcake Landing (đăng nhập web) | 1.0.0 | nhóm 'marketing': Marketing, không thuộc công vụ. |
 | `javis.whatsapp` | WhatsApp cá nhân | 1.1.2 | Không dùng trong công vụ tại Việt Nam. |
 | `javis.x-twitter` | X (Twitter) | 1.0.0 | nhóm 'mang-xa-hoi': Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan. |
-| `javis.zernio` | Zernio: Đăng bài và nhắn tin đa kênh | 1.2.1 | nhóm 'mang-xa-hoi': Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan. |
+| `javis.zernio` | Zernio: Đăng bài và nhắn tin đa kênh | 1.3.0 | nhóm 'mang-xa-hoi': Mạng xã hội cá nhân, rủi ro đăng tin thay cơ quan. |
