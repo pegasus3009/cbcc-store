@@ -1,6 +1,6 @@
-# Quét Javis Store - 2026-12-17
+# Quét Javis Store - 2026-12-18
 
-Nguồn: `blogminhquy/javis-store@ac99dbe`. Gói kết nối tìm thấy: 53. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
+Nguồn: `blogminhquy/javis-store@4db16fd`. Gói kết nối tìm thấy: 53. Trong Civi Store: 7. Luật: `nguon/loc-ket-noi.json`.
 
 ## Đã duyệt, có trong Civi Store (7)
 
